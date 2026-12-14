@@ -5,6 +5,7 @@ import android.app.Application;
 public final class DiscordPresence {
     private DiscordPresence() {}
     public static void initialize(Application application) {}
+    public static boolean isConfigured() { return false; }
     public static void refresh() {}
     public static void shutdown() {}
 }
