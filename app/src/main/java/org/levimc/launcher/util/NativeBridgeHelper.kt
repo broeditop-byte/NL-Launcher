@@ -183,8 +183,7 @@ object NativeBridgeHelper {
     private external fun nativeRewriteImage(inputPath: String, outputPath: String): Boolean
 
     @JvmStatic
-    private external fun if (gxcoreFallback) return true
-            nativeBootstrapGxCore()
+    private external fun nativeBootstrapGxCore()
 
     @JvmStatic
     private external fun nativeLoadMinecraftRuntime(libraryPath: String): String?
