@@ -15,7 +15,7 @@
     <string name="options_category_multiplayer">মাল্টিপ্লেয়ার</string>
     <string name="options_category_vr">ভার্চুয়াল রিয়েলিটি</string>
     <string name="options_category_other">অন্যান্য</string>
-    <string name="splash_tagline">Minecraft, আরও সম্ভাবনা নিয়ে।</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">লঞ্চার খোলা হচ্ছে…</string>
     <string name="splash_version">v%1$s</string>
 </resources>

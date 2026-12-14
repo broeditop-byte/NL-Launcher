@@ -371,7 +371,7 @@
     <string name="options_category_multiplayer">マルチプレイヤー</string>
     <string name="options_category_vr">バーチャルリアリティ</string>
     <string name="options_category_other">その他</string>
-    <string name="splash_tagline">Minecraftに、もっと多くの可能性を。</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">ランチャーを起動中…</string>
     <string name="content_ui_sort_format">%1$s / %2$s</string>
     <string name="content_ui_strip_label">%1$s:</string>

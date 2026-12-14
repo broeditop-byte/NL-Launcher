@@ -490,7 +490,7 @@
     <string name="mod_config_discard">放棄</string>
     <string name="game_version_select_title">選擇遊戲版本</string>
     <string name="back">返回</string>
-    <string name="splash_logo_desc">葉子標誌</string>
+    <string name="splash_logo_desc">Created by NotLexi</string>
     <string name="minecraft_loading_title">正在啟動 Minecraft</string>
     <string name="minecraft_loading_subtitle">準備遊戲檔案與已啟用模組</string>
     <string name="minecraft_loading_status_preparing">正在準備執行階段</string>
@@ -1716,7 +1716,7 @@
     <string name="options_category_multiplayer">多人遊戲</string>
     <string name="options_category_vr">虛擬實境</string>
     <string name="options_category_other">其他</string>
-    <string name="splash_tagline">Minecraft，更多可能。</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">正在開啟啟動器…</string>
     <string name="splash_version">v%1$s</string>
     <string name="catalog_cf_search_hint">搜尋資源…</string>

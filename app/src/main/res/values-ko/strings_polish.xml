@@ -15,7 +15,7 @@
     <string name="options_category_multiplayer">멀티플레이어</string>
     <string name="options_category_vr">가상 현실</string>
     <string name="options_category_other">기타</string>
-    <string name="splash_tagline">더 많은 가능성을 가진 Minecraft.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">런처를 여는 중…</string>
     <string name="splash_version">v%1$s</string>
 </resources>

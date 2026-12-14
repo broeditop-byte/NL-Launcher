@@ -490,7 +490,7 @@
     <string name="mod_config_discard">Verwerfen</string>
     <string name="game_version_select_title">Spielversion auswählen</string>
     <string name="back">Zurück</string>
-    <string name="splash_logo_desc">Blatt-Logo</string>
+    <string name="splash_logo_desc">Created by NotLexi</string>
     <string name="minecraft_loading_title">Minecraft wird gestartet</string>
     <string name="minecraft_loading_subtitle">Spieldateien und aktivierte Mods werden vorbereitet</string>
     <string name="minecraft_loading_status_preparing">Spiel wird vorbereitet</string>
@@ -1732,7 +1732,7 @@
     <string name="options_category_multiplayer">Mehrspieler</string>
     <string name="options_category_vr">Virtual Reality</string>
     <string name="options_category_other">Andere</string>
-    <string name="splash_tagline">Minecraft, mit mehr Möglichkeiten.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">Dein Launcher wird geöffnet…</string>
     <string name="splash_version">v%1$s</string>
     <string name="catalog_cf_search_hint">Ressourcen suchen…</string>

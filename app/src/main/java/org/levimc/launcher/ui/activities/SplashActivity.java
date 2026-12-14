@@ -36,9 +36,9 @@ public class SplashActivity extends BaseActivity {
         binding.getRoot().setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{ThemePalette.mix(surface, accent, UiKit.isDark(this) ? 0.12f : 0.06f), surface, surface}));
         GradientDrawable tile = new GradientDrawable();
-        tile.setColor(Color.WHITE);
+        tile.setColor(Color.BLACK);
         tile.setCornerRadius(UiKit.dp(this, 22));
-        tile.setStroke(Math.round(UiKit.dp(this, 1)), ThemePalette.withAlpha(accent, 0.3f));
+        tile.setStroke(Math.round(UiKit.dp(this, 1)), ThemePalette.withAlpha(accent, 0.75f));
         binding.imgLeaf.setBackground(tile);
         binding.loadingBar.setIndeterminateTintList(ColorStateList.valueOf(accent));
         binding.tvVersion.setText(getString(R.string.splash_version, BuildConfig.VERSION_NAME));
@@ -48,7 +48,7 @@ public class SplashActivity extends BaseActivity {
         firstFrame = () -> {
             removeFirstFrameListener();
             ready = true;
-            binding.getRoot().postOnAnimation(openLauncher);
+            binding.getRoot().postDelayed(openLauncher, 2200L);
             return true;
         };
         binding.getRoot().getViewTreeObserver().addOnPreDrawListener(firstFrame);
@@ -57,7 +57,7 @@ public class SplashActivity extends BaseActivity {
     @Override protected void onResume() {
         super.onResume();
         resumed = true;
-        if (ready) binding.getRoot().postOnAnimation(openLauncher);
+        if (ready) binding.getRoot().postDelayed(openLauncher, 2200L);
     }
 
     @Override protected void onPause() {
@@ -89,6 +89,6 @@ public class SplashActivity extends BaseActivity {
 
     @Override public void onWindowFocusChanged(boolean focused) {
         super.onWindowFocusChanged(focused);
-        if (focused && ready && !navigated) binding.getRoot().postOnAnimation(openLauncher);
+        if (focused && ready && !navigated) binding.getRoot().postDelayed(openLauncher, 2200L);
     }
 }

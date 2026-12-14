@@ -111,14 +111,9 @@ public class PersonalizationManager {
         }
     }
 
-    public static boolean isSnowfallSeason(LocalDate date) {
-        return date.getMonth() == Month.DECEMBER
-                || (date.getMonth() == Month.JANUARY && date.getDayOfMonth() <= 15);
-    }
+    public static boolean isSnowfallSeason(LocalDate date) { return false; }
 
-    public boolean isSnowfallEnabled() {
-        return prefs.getBoolean(KEY_SEASONAL_SNOWFALL, true);
-    }
+    public boolean isSnowfallEnabled() { return false; }
 
     public void setSnowfallEnabled(boolean enabled) {
         prefs.edit().putBoolean(KEY_SEASONAL_SNOWFALL, enabled).apply();

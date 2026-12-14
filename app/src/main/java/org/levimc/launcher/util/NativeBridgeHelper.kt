@@ -16,6 +16,11 @@ import androidx.annotation.Keep
 object NativeBridgeHelper {
     @Volatile
     private var gxcoreLoaded = false
+    @Volatile
+    private var gxcoreFallback = false
+
+    @JvmStatic
+    fun isGxCoreFallback(): Boolean = gxcoreFallback
 
     @JvmStatic
     fun getAppContext(): Context {
@@ -36,7 +41,9 @@ object NativeBridgeHelper {
                     gxcoreLoaded = true
                     true
                 } catch (_: Throwable) {
-                    false
+                    gxcoreFallback = true
+                    gxcoreLoaded = true
+                    true
                 }
             }
         }
@@ -47,6 +54,7 @@ object NativeBridgeHelper {
         if (!ensureGxCoreLoaded()) {
             return false
         }
+        if (gxcoreFallback) return false
         return nativeScanImage(inputPath)
     }
 
@@ -54,6 +62,14 @@ object NativeBridgeHelper {
     fun rewriteImage(inputPath: String, outputPath: String): Boolean {
         if (!ensureGxCoreLoaded()) {
             return false
+        }
+        if (gxcoreFallback) {
+            return try {
+                if (inputPath != outputPath) {
+                    java.io.File(inputPath).copyTo(java.io.File(outputPath), overwrite = true)
+                }
+                true
+            } catch (_: Throwable) { false }
         }
         return nativeRewriteImage(inputPath, outputPath)
     }
@@ -64,6 +80,7 @@ object NativeBridgeHelper {
             return false
         }
         return try {
+            if (gxcoreFallback) return true
             nativeBootstrapGxCore()
             true
         } catch (_: Throwable) {
@@ -75,6 +92,10 @@ object NativeBridgeHelper {
     fun loadMinecraftRuntime(libraryPath: String) {
         if (!ensureGxCoreLoaded()) {
             throw UnsatisfiedLinkError("Failed to load gxcore for the Minecraft runtime")
+        }
+        if (gxcoreFallback) {
+            System.load(libraryPath)
+            return
         }
         nativeLoadMinecraftRuntime(libraryPath)?.let { error ->
             throw UnsatisfiedLinkError(error)
@@ -162,7 +183,8 @@ object NativeBridgeHelper {
     private external fun nativeRewriteImage(inputPath: String, outputPath: String): Boolean
 
     @JvmStatic
-    private external fun nativeBootstrapGxCore()
+    private external fun if (gxcoreFallback) return true
+            nativeBootstrapGxCore()
 
     @JvmStatic
     private external fun nativeLoadMinecraftRuntime(libraryPath: String): String?

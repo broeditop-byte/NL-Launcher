@@ -373,7 +373,7 @@
     <string name="options_category_multiplayer">Multijogador</string>
     <string name="options_category_vr">Realidade virtual</string>
     <string name="options_category_other">Outros</string>
-    <string name="splash_tagline">Minecraft, com mais possibilidades.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">Abrindo seu inicializador…</string>
     <string name="content_ui_sort_format">%1$s / %2$s</string>
     <string name="content_ui_strip_label">%1$s:</string>

@@ -490,7 +490,7 @@
     <string name="mod_config_discard">Odrzuć</string>
     <string name="game_version_select_title">Wybierz wersję gry</string>
     <string name="back">Wstecz</string>
-    <string name="splash_logo_desc">Logo z liściem</string>
+    <string name="splash_logo_desc">Created by NotLexi</string>
     <string name="minecraft_loading_title">Uruchamianie Minecrafta</string>
     <string name="minecraft_loading_subtitle">Przygotowywanie plików gry i włączonych modów</string>
     <string name="minecraft_loading_status_preparing">Przygotowywanie gry</string>
@@ -1770,7 +1770,7 @@
     <string name="options_category_multiplayer">Gra wieloosobowa</string>
     <string name="options_category_vr">Rzeczywistość wirtualna</string>
     <string name="options_category_other">Inna</string>
-    <string name="splash_tagline">Minecraft, z większymi możliwościami.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">Otwieranie launchera…</string>
     <string name="splash_version">v%1$s</string>
     <string name="catalog_cf_search_hint">Szukaj zasobów…</string>

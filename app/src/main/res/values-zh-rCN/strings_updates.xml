@@ -15,7 +15,7 @@
     <string name="options_category_multiplayer">多人游戏</string>
     <string name="options_category_vr">虚拟现实</string>
     <string name="options_category_other">其他</string>
-    <string name="splash_tagline">Minecraft，更多可能。</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">正在打开启动器…</string>
     <string name="splash_version">v%1$s</string>
     <string name="creator_notice_label">录制前请阅读</string>

@@ -373,7 +373,7 @@
     <string name="options_category_multiplayer">Çok oyunculu</string>
     <string name="options_category_vr">Sanal gerçeklik</string>
     <string name="options_category_other">Diğer</string>
-    <string name="splash_tagline">Minecraft, daha fazla olasılıkla.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">Başlatıcınız açılıyor…</string>
     <string name="content_ui_sort_format">%1$s / %2$s</string>
     <string name="content_ui_strip_label">%1$s:</string>

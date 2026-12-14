@@ -371,7 +371,7 @@
     <string name="options_category_multiplayer">Nhiều người chơi</string>
     <string name="options_category_vr">Thực tế ảo</string>
     <string name="options_category_other">Khác</string>
-    <string name="splash_tagline">Minecraft, với nhiều khả năng hơn.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">Đang mở trình khởi chạy…</string>
     <string name="content_ui_sort_format">%1$s / %2$s</string>
     <string name="content_ui_strip_label">%1$s:</string>

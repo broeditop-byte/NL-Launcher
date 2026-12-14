@@ -15,7 +15,7 @@
     <string name="options_category_multiplayer">ผู้เล่นหลายคน</string>
     <string name="options_category_vr">ความจริงเสมือน</string>
     <string name="options_category_other">อื่น ๆ</string>
-    <string name="splash_tagline">Minecraft กับความเป็นไปได้ที่มากขึ้น</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">กำลังเปิดตัวเปิดเกม…</string>
     <string name="splash_version">v%1$s</string>
 </resources>

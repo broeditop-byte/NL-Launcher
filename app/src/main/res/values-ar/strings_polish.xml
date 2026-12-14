@@ -15,7 +15,7 @@
     <string name="options_category_multiplayer">اللعب الجماعي</string>
     <string name="options_category_vr">الواقع الافتراضي</string>
     <string name="options_category_other">أخرى</string>
-    <string name="splash_tagline">Minecraft، بإمكانات أكثر.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">جارٍ فتح المشغل…</string>
     <string name="splash_version">v%1$s</string>
 </resources>

@@ -82,6 +82,11 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x ./gradlew
 
+      - name: Generate NL Launcher Icons
+        run: |
+          python3 -c "import PIL" 2>/dev/null || pip3 install --quiet --break-system-packages pillow
+          python3 scripts/gen_nl_icons.py
+
       - name: Build NL Launcher Debug APK
         run: ./gradlew assembleDebug --no-daemon --max-workers=2 --stacktrace
 

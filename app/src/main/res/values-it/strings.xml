@@ -490,7 +490,7 @@
     <string name="mod_config_discard">Scarta</string>
     <string name="game_version_select_title">Seleziona versione gioco</string>
     <string name="back">Indietro</string>
-    <string name="splash_logo_desc">Logo a foglia</string>
+    <string name="splash_logo_desc">Created by NotLexi</string>
     <string name="minecraft_loading_title">Avvio di Minecraft</string>
     <string name="minecraft_loading_subtitle">Preparazione dei file di gioco e delle mod attive</string>
     <string name="minecraft_loading_status_preparing">Preparazione del gioco</string>
@@ -1751,7 +1751,7 @@
     <string name="options_category_multiplayer">Multigiocatore</string>
     <string name="options_category_vr">Realtà virtuale</string>
     <string name="options_category_other">Altra</string>
-    <string name="splash_tagline">Minecraft, con più possibilità.</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">Apertura del launcher…</string>
     <string name="splash_version">v%1$s</string>
     <string name="catalog_cf_search_hint">Cerca risorse…</string>

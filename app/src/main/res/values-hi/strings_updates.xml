@@ -373,7 +373,7 @@
     <string name="options_category_multiplayer">मल्टीप्लेयर</string>
     <string name="options_category_vr">वर्चुअल रियलिटी</string>
     <string name="options_category_other">अन्य</string>
-    <string name="splash_tagline">Minecraft, और भी संभावनाओं के साथ।</string>
+    <string name="splash_tagline">Created by NotLexi</string>
     <string name="splash_opening">आपका लॉन्चर खुल रहा है…</string>
     <string name="content_ui_sort_format">%1$s / %2$s</string>
     <string name="content_ui_strip_label">%1$s:</string>

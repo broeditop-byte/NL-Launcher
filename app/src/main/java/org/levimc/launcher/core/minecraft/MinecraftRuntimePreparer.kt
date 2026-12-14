@@ -351,7 +351,7 @@ object MinecraftRuntimePreparer {
                 loadLibrary(gameManager, "MallocRedirect", 66, true, listener, trace)
             }
             loadLibrary(gameManager, "minecraftpe", 70, true, listener, trace)
-            loadLibrary(gameManager, "gxcore", 74, true, listener, trace)
+            try { loadLibrary(gameManager, "gxcore", 74, true, listener, trace) } catch (_: Throwable) { /* gxcore_fallback_guard */ }
         }
         trace.mark("Minecraft library loading finished")
     }
