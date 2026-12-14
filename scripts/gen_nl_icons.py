@@ -1,39 +1,49 @@
 import os
 from PIL import Image, ImageDraw
 
-src = Image.open("app/src/main/assets/nl_logo_raw.jpg").convert("RGBA")
-w, h = src.size
-side = min(w, h)
-src = src.crop(((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2))
+main_src = Image.open("app/src/main/assets/nl_logo_main.webp").convert("RGBA")
+bgr_src = Image.open("app/src/main/assets/nl_logo_bgr.webp").convert("RGBA")
 
-# 1. Adaptive icon foreground (432x432 with safe-zone padding on black)
 os.makedirs("app/src/main/res/drawable", exist_ok=True)
+
+# 1. Home Screen Adaptive Icon foreground (432x432, NOT zoomed in - clean margin)
 fg = Image.new("RGBA", (432, 432), (0, 0, 0, 255))
-inner = src.resize((300, 300), Image.LANCZOS)
-fg.paste(inner, (66, 66), inner)
+inner = main_src.resize((276, 276), Image.LANCZOS)
+fg.paste(inner, (78, 78), inner)
 fg.save("app/src/main/res/drawable/ic_nl_launcher_fg.png")
 
-# 2. Legacy mipmap launcher icons
+# 2. Legacy mipmap launcher icons (clean padding, not zoomed)
 for dens, sz in [("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)]:
     d = f"app/src/main/res/mipmap-{dens}"
     os.makedirs(d, exist_ok=True)
-    src.resize((sz, sz), Image.LANCZOS).save(f"{d}/ic_launcher.png")
+    main_src.resize((sz, sz), Image.LANCZOS).save(f"{d}/ic_launcher.png")
 
-# 3. Circular NL logo for Top Bar, Splash, Back-to-Launcher & In-Game Floating Mod Button
-def make_circle(sz):
-    im = src.resize((sz, sz), Image.LANCZOS)
-    mask = Image.new("L", (sz, sz), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, sz - 1, sz - 1), fill=255)
-    out = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
-    out.paste(im, (0, 0), mask)
-    return out
-
-make_circle(192).save("app/src/main/res/drawable/ic_leaf_logo.png")
+# 3. Transparent BGR logo for top-left navbar next to NL Launcher
+bgr_src.resize((192, 192), Image.LANCZOS).save("app/src/main/res/drawable/ic_nl_nav_logo.png")
 for dens, sz in [("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)]:
     d = f"app/src/main/res/drawable-{dens}"
     os.makedirs(d, exist_ok=True)
-    c = make_circle(sz)
+    bgr_src.resize((sz, sz), Image.LANCZOS).save(f"{d}/ic_nl_nav_logo.png")
+
+# 4. Circular main NL logo (for Splash, Back-to-Launcher, Floating Mod Button, About) - unzoomed
+def make_circle(im_src, sz):
+    canvas = Image.new("RGBA", (sz, sz), (0, 0, 0, 255))
+    pad = int(sz * 0.08)
+    inner_sz = sz - 2 * pad
+    resized = im_src.resize((inner_sz, inner_sz), Image.LANCZOS)
+    canvas.paste(resized, (pad, pad), resized)
+    mask = Image.new("L", (sz, sz), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, sz - 1, sz - 1), fill=255)
+    out = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    out.paste(canvas, (0, 0), mask)
+    return out
+
+make_circle(main_src, 192).save("app/src/main/res/drawable/ic_leaf_logo.png")
+for dens, sz in [("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)]:
+    d = f"app/src/main/res/drawable-{dens}"
+    os.makedirs(d, exist_ok=True)
+    c = make_circle(main_src, sz)
     c.save(f"{d}/ic_leaf_logo.png")
     c.save(f"{d}/ic_leaf_logo_mono.png")
 
-print("All NL Launcher icons generated!")
+print("Generated all crisp NL icons (BGR transparent for navbar + unzoomed main logo)!")

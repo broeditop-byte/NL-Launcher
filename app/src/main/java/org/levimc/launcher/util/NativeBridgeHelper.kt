@@ -94,6 +94,44 @@ object NativeBridgeHelper {
             throw UnsatisfiedLinkError("Failed to load gxcore for the Minecraft runtime")
         }
         if (gxcoreFallback) {
+            val target = java.io.File(libraryPath)
+            val libDir = target.parentFile
+            if (libDir != null && libDir.isDirectory) {
+                val pairip = java.io.File(libDir, "libpairipcore.so")
+                if (!pairip.exists() || pairip.length() == 0L) {
+                    try {
+                        val ai = getAppContext().packageManager.getApplicationInfo("com.mojang.minecraftpe", 0)
+                        val apks = mutableListOf<String>()
+                        ai.sourceDir?.let { apks.add(it) }
+                        ai.splitSourceDirs?.let { apks.addAll(it) }
+                        for (apk in apks) {
+                            java.util.zip.ZipFile(apk).use { zf ->
+                                val entry = zf.getEntry("lib/arm64-v8a/libpairipcore.so")
+                                if (entry != null) {
+                                    zf.getInputStream(entry).use { inp ->
+                                        java.io.FileOutputStream(pairip).use { out -> inp.copyTo(out) }
+                                    }
+                                    pairip.setReadable(true, true)
+                                    pairip.setReadOnly()
+                                }
+                            }
+                            if (pairip.exists() && pairip.length() > 0L) break
+                        }
+                    } catch (_: Throwable) {}
+                }
+                val ordered = listOf("libc++_shared.so", "libpairipcore.so", "libfmod.so", "libMediaDecoders_Android.so", "libHttpClient.Android.so", "libmaesdk.so", "libPlayFabMultiplayer.so")
+                for (name in ordered) {
+                    val f = java.io.File(libDir, name)
+                    if (f.isFile && f.length() > 0L) {
+                        try { System.load(f.absolutePath) } catch (_: Throwable) {}
+                    }
+                }
+                libDir.listFiles()?.forEach { f ->
+                    if (f.isFile && f.name.endsWith(".so") && f.name != target.name && f.name !in ordered) {
+                        try { System.load(f.absolutePath) } catch (_: Throwable) {}
+                    }
+                }
+            }
             System.load(libraryPath)
             return
         }

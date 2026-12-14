@@ -229,7 +229,7 @@ public class GithubReleaseUpdater {
             dialog.setMessage(activity.getString(R.string.update_question));
             dialog.setPositiveButton(activity.getString(R.string.download_update), (d) -> downloadApk(url));
             dialog.setNegativeButton(activity.getString(R.string.cancel), null);
-            dialog.show();
+            // upstream update dialog disabled in NL Launcher
         });
     }
 
@@ -241,7 +241,7 @@ public class GithubReleaseUpdater {
             dialog.setPositiveButton(activity.getString(R.string.download_update), (d) -> downloadApk(url));
             dialog.setNegativeButton(activity.getString(R.string.cancel), null);
             dialog.setNeutralButton(activity.getString(R.string.ignore_this_version), (d) -> ignoreThisVersion(version));
-            dialog.show();
+            // upstream update dialog disabled in NL Launcher
         });
     }
 
