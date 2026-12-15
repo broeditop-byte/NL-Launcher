@@ -82,7 +82,7 @@ public class SplashActivity extends BaseActivity {
     private void navigateToMain() {
         if (!resumed || !ready || navigated || isFinishing() || isDestroyed() || !hasWindowFocus()) return;
         navigated = true;
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(new Intent(this, NLOnboardingActivity.isUnlocked(this) ? MainActivity.class : NLOnboardingActivity.class));
         finish();
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }

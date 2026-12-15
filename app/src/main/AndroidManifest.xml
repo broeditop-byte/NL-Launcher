@@ -594,6 +594,12 @@
                 android:resource="@xml/file_provider_paths" />
         </provider>
 
+    
+        <activity
+            android:name="org.levimc.launcher.ui.activities.NLOnboardingActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
     </application>
 
 </manifest>

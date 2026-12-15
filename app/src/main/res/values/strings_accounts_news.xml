@@ -1,7 +1,7 @@
 <resources>
     <string name="accounts_page_title">Microsoft accounts</string>
     <string name="accounts_count">%1$d saved</string>
-    <string name="accounts_auto_sign_in">Sign in to Minecraft with LeviLauncher</string>
+    <string name="accounts_auto_sign_in">Sign in to Minecraft with NL Launcher</string>
     <string name="accounts_auto_sign_in_on">Use the active account in Minecraft. Offline play stays available.</string>
     <string name="accounts_auto_sign_in_off">Accounts stay saved. Turn this on to use the active account in Minecraft.</string>
     <string name="accounts_empty_title">Add your first account</string>

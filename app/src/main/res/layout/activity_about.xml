@@ -23,11 +23,11 @@
 
             <ImageView
                 android:id="@+id/nl_about_logo"
-                android:layout_width="84dp"
-                android:layout_height="84dp"
-                android:src="@drawable/ic_leaf_logo"
+                android:layout_width="78dp"
+                android:layout_height="78dp"
+                android:src="@drawable/ic_nl_nav_logo"
                 android:contentDescription="NL Launcher Logo"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="4dp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -36,24 +36,38 @@
                 android:textSize="26sp"
                 android:textStyle="bold"
                 android:textColor="#06B6D4"
-                android:layout_marginTop="10dp" />
+                android:layout_marginTop="8dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Created by NotLexi"
-                android:textSize="15sp"
+                android:text="Created &amp; Designed by NotLexi"
+                android:textSize="14sp"
+                android:textStyle="bold"
                 android:textColor="#E2E8F0"
-                android:layout_marginTop="4dp" />
+                android:layout_marginTop="3dp" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Custom Minecraft Bedrock Launcher with Mod &amp; Shader Support"
+                android:maxWidth="540dp"
+                android:text="NL Launcher is a custom Minecraft Bedrock Edition launcher crafted by NotLexi. Built with a clean Sky Blue interface, fast instance and pack management, zero-clutter performance, and custom mod &amp; shader organization for mobile players."
                 android:textSize="13sp"
                 android:textColor="#94A3B8"
                 android:gravity="center"
-                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxWidth="540dp"
+                android:text="About NotLexi: Minecraft &amp; Anime content creator building custom mobile tools, add-ons, cinematic edits, and community resources for Bedrock players."
+                android:textSize="12.5sp"
+                android:textColor="#CBD5E1"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
                 android:layout_marginBottom="18dp" />
 
             <LinearLayout
@@ -68,7 +82,7 @@
                     android:id="@+id/btn_nl_youtube"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="52dp"
+                    android:layout_height="50dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="6dp"
                     android:text="YouTube"
@@ -83,7 +97,7 @@
                     android:id="@+id/btn_nl_telegram"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="52dp"
+                    android:layout_height="50dp"
                     android:layout_weight="1"
                     android:layout_marginHorizontal="6dp"
                     android:text="Telegram"
@@ -98,7 +112,7 @@
                     android:id="@+id/btn_nl_github"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="52dp"
+                    android:layout_height="50dp"
                     android:layout_weight="1"
                     android:layout_marginStart="6dp"
                     android:text="GitHub"
@@ -113,10 +127,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Open-source build licensed under Apache-2.0"
+                android:text="© 2026 NotLexi  •  Open-source build licensed under Apache-2.0"
                 android:textSize="11sp"
                 android:textColor="#64748B"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="12dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
