@@ -600,6 +600,42 @@
             android:exported="false"
             android:screenOrientation="sensorLandscape"
             android:windowSoftInputMode="adjustResize|stateHidden" />
+    
+        <activity
+            android:name="org.levimc.launcher.nltools.NLToolsStudioActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="org.levimc.launcher.nltools.NLQuickUtilsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+    
+        <activity
+            android:name="org.levimc.launcher.nltools.NLPixelStudioActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+    
+        <activity
+            android:name="org.levimc.launcher.nltools.NLAddonStudioActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity
+            android:name="org.levimc.launcher.nltools.NLPackToolsActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+    
+        <activity
+            android:name="org.levimc.launcher.nltools.NLModel3DActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
     </application>
 
 </manifest>

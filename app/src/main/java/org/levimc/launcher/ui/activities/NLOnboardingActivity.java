@@ -1,6 +1,5 @@
 package org.levimc.launcher.ui.activities;
 
-import android.accounts.AccountManager;
 import android.animation.ObjectAnimator;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -15,7 +14,6 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
-import android.util.Patterns;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -26,6 +24,7 @@ import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -34,7 +33,6 @@ import androidx.activity.OnBackPressedCallback;
 import com.google.android.material.button.MaterialButton;
 
 import org.levimc.launcher.R;
-import org.levimc.launcher.ui.widget.UiKit;
 import org.levimc.launcher.util.ThemePalette;
 
 import java.nio.charset.StandardCharsets;
@@ -45,21 +43,23 @@ public class NLOnboardingActivity extends BaseActivity {
 
     private static final String PREFS_NAME = "nl_launcher_gate";
     private static final String KEY_UNLOCKED = "nl_onboarding_unlocked";
-    private static final String KEY_EMAIL = "nl_google_email";
     private static final int CODE_LEN = 15;
-    private static final int REQ_PICK_GOOGLE = 9401;
-    // SHA-256 of the exact 15-character access code
     private static final String EXPECTED_HASH = "5056060a7474d626f1b12c477db07059c67b72a91e14ba746cb83ce25a4dd607";
 
-    private int accentColor = 0xFF06B6D4;
-    private LinearLayout stepLoginCard;
-    private LinearLayout stepCodeCard;
-    private EditText emailInput;
-    private TextView emailError;
+    private static final int CYAN = 0xFF06B6D4;
+    private static final int ELECTRIC_BLUE = 0xFF3B82F6;
+    private static final int SUCCESS_GREEN = 0xFF10B981;
+    private static final int ERROR_RED = 0xFFF87171;
+
+    private LinearLayout cardView;
     private LinearLayout boxesContainer;
-    private TextView codeError;
+    private TextView counterView;
+    private TextView statusText;
+    private ProgressBar loadingSpinner;
+    private MaterialButton unlockBtn;
     private final EditText[] codeBoxes = new EditText[CODE_LEN];
     private boolean updatingBoxes = false;
+    private boolean verifying = false;
 
     public static boolean isUnlocked(Context ctx) {
         SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
@@ -79,194 +79,119 @@ public class NLOnboardingActivity extends BaseActivity {
             return;
         }
 
-        accentColor = UiKit.accent(this);
-        if (accentColor == 0) accentColor = 0xFF06B6D4;
-
-        // Strictly block Back button so password gate cannot be bypassed
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (stepCodeCard != null && stepCodeCard.getVisibility() == View.VISIBLE) {
-                    shakeView(stepCodeCard);
-                }
+                if (cardView != null) shakeView(cardView);
             }
         });
 
         setContentView(buildRootView());
-        animateIn(stepLoginCard);
+        animateIn(cardView);
+        cardView.post(() -> codeBoxes[0].requestFocus());
     }
 
     private View buildRootView() {
-        int bg = getColor(R.color.background);
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.setBackground(new GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
-                new int[]{ThemePalette.mix(bg, accentColor, 0.16f), bg, bg}
+                new int[]{0xFF050814, 0xFF091224, 0xFF050814}
         ));
 
         LinearLayout wrapper = new LinearLayout(this);
         wrapper.setOrientation(LinearLayout.VERTICAL);
         wrapper.setGravity(Gravity.CENTER);
-        int pad = dp(20);
-        wrapper.setPadding(pad, pad, pad, pad);
+        wrapper.setPadding(dp(18), dp(18), dp(18), dp(18));
 
-        stepLoginCard = buildLoginCard();
-        stepCodeCard = buildCodeCard();
-        stepCodeCard.setVisibility(View.GONE);
+        cardView = new LinearLayout(this);
+        cardView.setOrientation(LinearLayout.VERTICAL);
+        cardView.setGravity(Gravity.CENTER_HORIZONTAL);
+        cardView.setPadding(dp(24), dp(22), dp(24), dp(22));
 
-        wrapper.addView(stepLoginCard);
-        wrapper.addView(stepCodeCard);
-        scroll.addView(wrapper, new ScrollView.LayoutParams(
-                ScrollView.LayoutParams.MATCH_PARENT,
-                ScrollView.LayoutParams.WRAP_CONTENT
-        ));
-        return scroll;
-    }
-
-    private LinearLayout makeCard(int maxWidthDp) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setGravity(Gravity.CENTER_HORIZONTAL);
-        int p = dp(22);
-        card.setPadding(p, dp(20), p, dp(20));
-
-        GradientDrawable cardBg = new GradientDrawable();
-        cardBg.setColor(0xFF0F172A);
+        GradientDrawable cardBg = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xFF0F172A, 0xFF0B1120}
+        );
         cardBg.setCornerRadius(dp(18));
-        cardBg.setStroke(dp(1), ThemePalette.withAlpha(accentColor, 0.45f));
-        card.setBackground(cardBg);
+        cardBg.setStroke(dp(1), ThemePalette.withAlpha(CYAN, 0.55f));
+        cardView.setBackground(cardBg);
 
-        int screenW = getResources().getDisplayMetrics().widthPixels - dp(32);
-        int cardW = Math.min(screenW, dp(maxWidthDp));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(cardW, LinearLayout.LayoutParams.WRAP_CONTENT);
-        card.setLayoutParams(lp);
-        return card;
-    }
+        int screenW = getResources().getDisplayMetrics().widthPixels - dp(28);
+        int cardW = Math.min(screenW, dp(640));
+        cardView.setLayoutParams(new LinearLayout.LayoutParams(cardW, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-    private ImageView makeLogo(int sizeDp) {
+        // Top branding header
+        LinearLayout brandRow = new LinearLayout(this);
+        brandRow.setOrientation(LinearLayout.HORIZONTAL);
+        brandRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams brLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        brLp.bottomMargin = dp(8);
+        brandRow.setLayoutParams(brLp);
+
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.ic_nl_nav_logo);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp));
-        lp.bottomMargin = dp(8);
-        logo.setLayoutParams(lp);
-        return logo;
-    }
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(40), dp(40));
+        logoLp.rightMargin = dp(10);
+        logo.setLayoutParams(logoLp);
+        brandRow.addView(logo);
 
-    private LinearLayout buildLoginCard() {
-        LinearLayout card = makeCard(460);
-        card.addView(makeLogo(56));
+        LinearLayout titleCol = new LinearLayout(this);
+        titleCol.setOrientation(LinearLayout.VERTICAL);
 
-        TextView title = new TextView(this);
-        title.setText("Welcome to NL Launcher");
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(Color.WHITE);
-        title.setGravity(Gravity.CENTER);
-        card.addView(title);
+        TextView brandTitle = new TextView(this);
+        brandTitle.setText("NL LAUNCHER");
+        brandTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        brandTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        brandTitle.setLetterSpacing(0.08f);
+        brandTitle.setTextColor(Color.WHITE);
+        titleCol.addView(brandTitle);
 
-        TextView sub = new TextView(this);
-        sub.setText("Sign in with your Google email to personalize your launcher");
-        sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        sub.setTextColor(0xFF94A3B8);
-        sub.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = dp(4);
-        subLp.bottomMargin = dp(14);
-        sub.setLayoutParams(subLp);
-        card.addView(sub);
+        TextView brandSub = new TextView(this);
+        brandSub.setText("BY NOTLEXI  •  ACCESS VERIFICATION");
+        brandSub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
+        brandSub.setLetterSpacing(0.1f);
+        brandSub.setTextColor(CYAN);
+        titleCol.addView(brandSub);
 
-        MaterialButton pickBtn = new MaterialButton(this);
-        pickBtn.setText("Pick Google Account from Device");
-        pickBtn.setAllCaps(false);
-        pickBtn.setTextColor(Color.WHITE);
-        pickBtn.setBackgroundTintList(ColorStateList.valueOf(0xFF1E293B));
-        pickBtn.setStrokeColor(ColorStateList.valueOf(ThemePalette.withAlpha(accentColor, 0.5f)));
-        pickBtn.setStrokeWidth(dp(1));
-        pickBtn.setCornerRadius(dp(12));
-        LinearLayout.LayoutParams pickLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(44));
-        pickLp.bottomMargin = dp(10);
-        pickBtn.setLayoutParams(pickLp);
-        pickBtn.setOnClickListener(v -> launchGoogleAccountPicker());
-        card.addView(pickBtn);
+        brandRow.addView(titleCol);
+        cardView.addView(brandRow);
 
-        emailInput = new EditText(this);
-        emailInput.setHint("Enter your Gmail (example@gmail.com)");
-        emailInput.setHintTextColor(0xFF64748B);
-        emailInput.setTextColor(Color.WHITE);
-        emailInput.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        emailInput.setSingleLine(true);
-        emailInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        emailInput.setPadding(dp(14), dp(11), dp(14), dp(11));
-        emailInput.setBackground(makeInputBg(false));
-        LinearLayout.LayoutParams inLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(46));
-        inLp.bottomMargin = dp(6);
-        emailInput.setLayoutParams(inLp);
-        card.addView(emailInput);
+        // Divider
+        View div = new View(this);
+        div.setBackgroundColor(0xFF1E293B);
+        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1));
+        divLp.topMargin = dp(4);
+        divLp.bottomMargin = dp(12);
+        div.setLayoutParams(divLp);
+        cardView.addView(div);
 
-        emailError = new TextView(this);
-        emailError.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        emailError.setTextColor(0xFFF87171);
-        emailError.setVisibility(View.GONE);
-        LinearLayout.LayoutParams errLp = new LinearLayout.LayoutParams(
+        // Label + live counter row
+        LinearLayout labelRow = new LinearLayout(this);
+        labelRow.setOrientation(LinearLayout.HORIZONTAL);
+        labelRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams lrLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        errLp.bottomMargin = dp(8);
-        emailError.setLayoutParams(errLp);
-        card.addView(emailError);
+        lrLp.bottomMargin = dp(10);
+        labelRow.setLayoutParams(lrLp);
 
-        MaterialButton continueBtn = new MaterialButton(this);
-        continueBtn.setText("Continue with Google Email");
-        continueBtn.setAllCaps(false);
-        continueBtn.setTextColor(0xFF04131C);
-        continueBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        continueBtn.setBackgroundTintList(ColorStateList.valueOf(accentColor));
-        continueBtn.setCornerRadius(dp(12));
-        LinearLayout.LayoutParams contLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(46));
-        contLp.topMargin = dp(4);
-        continueBtn.setLayoutParams(contLp);
-        continueBtn.setOnClickListener(v -> handleEmailContinue());
-        card.addView(continueBtn);
+        TextView prompt = new TextView(this);
+        prompt.setText("Enter your 15-character access code");
+        prompt.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        prompt.setTextColor(0xFFCBD5E1);
+        prompt.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        labelRow.addView(prompt);
 
-        TextView skipBtn = new TextView(this);
-        skipBtn.setText("Skip for now");
-        skipBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        skipBtn.setTextColor(0xFF94A3B8);
-        skipBtn.setGravity(Gravity.CENTER);
-        skipBtn.setPadding(dp(16), dp(10), dp(16), dp(4));
-        skipBtn.setOnClickListener(v -> goToCodeStep());
-        card.addView(skipBtn);
+        counterView = new TextView(this);
+        counterView.setText("0 / 15");
+        counterView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        counterView.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        counterView.setTextColor(0xFF64748B);
+        labelRow.addView(counterView);
+        cardView.addView(labelRow);
 
-        return card;
-    }
-
-    private LinearLayout buildCodeCard() {
-        LinearLayout card = makeCard(620);
-        card.addView(makeLogo(50));
-
-        TextView title = new TextView(this);
-        title.setText("NL Access Verification");
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextColor(Color.WHITE);
-        title.setGravity(Gravity.CENTER);
-        card.addView(title);
-
-        TextView sub = new TextView(this);
-        sub.setText("Enter or paste your 15-character NL Launcher access code to unlock");
-        sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        sub.setTextColor(0xFF94A3B8);
-        sub.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = dp(4);
-        subLp.bottomMargin = dp(14);
-        sub.setLayoutParams(subLp);
-        card.addView(sub);
-
+        // 15 individual glowing slots (grouped 4-4-4-3)
         HorizontalScrollView hsv = new HorizontalScrollView(this);
         hsv.setHorizontalScrollBarEnabled(false);
         hsv.setFillViewport(true);
@@ -278,7 +203,7 @@ public class NLOnboardingActivity extends BaseActivity {
         boxesContainer = new LinearLayout(this);
         boxesContainer.setOrientation(LinearLayout.HORIZONTAL);
         boxesContainer.setGravity(Gravity.CENTER);
-        boxesContainer.setPadding(dp(4), dp(4), dp(4), dp(4));
+        boxesContainer.setPadding(dp(2), dp(4), dp(2), dp(4));
 
         for (int i = 0; i < CODE_LEN; i++) {
             final int index = i;
@@ -287,20 +212,23 @@ public class NLOnboardingActivity extends BaseActivity {
             box.setGravity(Gravity.CENTER);
             box.setTextColor(Color.WHITE);
             box.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
-            box.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            box.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
             box.setInputType(InputType.TYPE_CLASS_TEXT
                     | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
                     | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
             box.setPadding(0, 0, 0, 0);
-            box.setBackground(makeBoxBg(false, false));
+            box.setBackground(makeBoxBg(false, false, false));
 
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(31), dp(42));
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(32), dp(44));
             int rightGap = (i == 3 || i == 7 || i == 11) ? dp(10) : dp(3);
             if (i == CODE_LEN - 1) rightGap = 0;
             blp.setMargins(0, 0, rightGap, 0);
             box.setLayoutParams(blp);
 
-            box.setOnFocusChangeListener((v, hasFocus) -> updateBoxVisual(index));
+            box.setOnFocusChangeListener((v, hasFocus) -> {
+                updateBoxVisual(index, false, false);
+                v.animate().scaleX(hasFocus ? 1.07f : 1f).scaleY(hasFocus ? 1.07f : 1f).setDuration(110).start();
+            });
             box.setOnKeyListener((v, keyCode, event) -> {
                 if (keyCode == KeyEvent.KEYCODE_DEL
                         && event.getAction() == KeyEvent.ACTION_DOWN
@@ -323,7 +251,6 @@ public class NLOnboardingActivity extends BaseActivity {
                     updatingBoxes = true;
                     try {
                         if (clean.length() > 1) {
-                            // Smart paste across boxes!
                             int startIdx = (clean.length() >= CODE_LEN) ? 0 : index;
                             for (int k = 0; k < clean.length() && (startIdx + k) < CODE_LEN; k++) {
                                 codeBoxes[startIdx + k].setText(String.valueOf(clean.charAt(k)));
@@ -336,17 +263,15 @@ public class NLOnboardingActivity extends BaseActivity {
                                 box.setText(clean);
                                 box.setSelection(1);
                             }
-                            if (index < CODE_LEN - 1) {
-                                codeBoxes[index + 1].requestFocus();
-                            }
+                            if (index < CODE_LEN - 1) codeBoxes[index + 1].requestFocus();
                         } else {
                             if (s.length() > 0) box.setText("");
                         }
                     } finally {
                         updatingBoxes = false;
                     }
-                    codeError.setVisibility(View.GONE);
-                    refreshAllBoxVisuals(false);
+                    statusText.setVisibility(View.GONE);
+                    refreshAllBoxes(false, false);
                 }
             });
 
@@ -355,33 +280,45 @@ public class NLOnboardingActivity extends BaseActivity {
         }
 
         hsv.addView(boxesContainer);
-        card.addView(hsv);
+        cardView.addView(hsv);
 
-        codeError = new TextView(this);
-        codeError.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        codeError.setTextColor(0xFFF87171);
-        codeError.setGravity(Gravity.CENTER);
-        codeError.setVisibility(View.GONE);
-        LinearLayout.LayoutParams ceLp = new LinearLayout.LayoutParams(
+        // Status / validation feedback row
+        LinearLayout statusRow = new LinearLayout(this);
+        statusRow.setOrientation(LinearLayout.HORIZONTAL);
+        statusRow.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        ceLp.bottomMargin = dp(8);
-        codeError.setLayoutParams(ceLp);
-        card.addView(codeError);
+        stLp.bottomMargin = dp(8);
+        statusRow.setLayoutParams(stLp);
 
+        loadingSpinner = new ProgressBar(this);
+        loadingSpinner.setIndeterminateTintList(ColorStateList.valueOf(CYAN));
+        loadingSpinner.setVisibility(View.GONE);
+        LinearLayout.LayoutParams spLp = new LinearLayout.LayoutParams(dp(18), dp(18));
+        spLp.rightMargin = dp(8);
+        loadingSpinner.setLayoutParams(spLp);
+        statusRow.addView(loadingSpinner);
+
+        statusText = new TextView(this);
+        statusText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        statusText.setTextColor(ERROR_RED);
+        statusText.setVisibility(View.GONE);
+        statusRow.addView(statusText);
+        cardView.addView(statusRow);
+
+        // Action buttons row
         LinearLayout actionRow = new LinearLayout(this);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
         actionRow.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        rowLp.topMargin = dp(4);
-        actionRow.setLayoutParams(rowLp);
+        actionRow.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         MaterialButton pasteBtn = new MaterialButton(this);
         pasteBtn.setText("Paste Code");
         pasteBtn.setAllCaps(false);
         pasteBtn.setTextColor(Color.WHITE);
         pasteBtn.setBackgroundTintList(ColorStateList.valueOf(0xFF1E293B));
-        pasteBtn.setStrokeColor(ColorStateList.valueOf(ThemePalette.withAlpha(accentColor, 0.5f)));
+        pasteBtn.setStrokeColor(ColorStateList.valueOf(ThemePalette.withAlpha(CYAN, 0.5f)));
         pasteBtn.setStrokeWidth(dp(1));
         pasteBtn.setCornerRadius(dp(12));
         LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(0, dp(44), 1f);
@@ -390,70 +327,48 @@ public class NLOnboardingActivity extends BaseActivity {
         pasteBtn.setOnClickListener(v -> pasteFromClipboard());
         actionRow.addView(pasteBtn);
 
-        MaterialButton unlockBtn = new MaterialButton(this);
-        unlockBtn.setText("Unlock NL Launcher");
+        MaterialButton clearBtn = new MaterialButton(this);
+        clearBtn.setText("Clear");
+        clearBtn.setAllCaps(false);
+        clearBtn.setTextColor(0xFFCBD5E1);
+        clearBtn.setBackgroundTintList(ColorStateList.valueOf(0xFF111827));
+        clearBtn.setStrokeColor(ColorStateList.valueOf(0xFF334155));
+        clearBtn.setStrokeWidth(dp(1));
+        clearBtn.setCornerRadius(dp(12));
+        LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(0, dp(44), 0.7f);
+        cLp.rightMargin = dp(8);
+        clearBtn.setLayoutParams(cLp);
+        clearBtn.setOnClickListener(v -> clearAllBoxes());
+        actionRow.addView(clearBtn);
+
+        unlockBtn = new MaterialButton(this);
+        unlockBtn.setText("Verify & Unlock");
         unlockBtn.setAllCaps(false);
         unlockBtn.setTextColor(0xFF04131C);
         unlockBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        unlockBtn.setBackgroundTintList(ColorStateList.valueOf(accentColor));
+        unlockBtn.setBackgroundTintList(ColorStateList.valueOf(CYAN));
         unlockBtn.setCornerRadius(dp(12));
-        LinearLayout.LayoutParams uLp = new LinearLayout.LayoutParams(0, dp(44), 1.4f);
-        unlockBtn.setLayoutParams(uLp);
+        unlockBtn.setLayoutParams(new LinearLayout.LayoutParams(0, dp(44), 1.4f));
         unlockBtn.setOnClickListener(v -> verifyAccessCode());
         actionRow.addView(unlockBtn);
 
-        card.addView(actionRow);
-        return card;
+        cardView.addView(actionRow);
+        wrapper.addView(cardView);
+        scroll.addView(wrapper, new ScrollView.LayoutParams(
+                ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
+        return scroll;
     }
 
-    @SuppressWarnings("deprecation")
-    private void launchGoogleAccountPicker() {
+    private void clearAllBoxes() {
+        updatingBoxes = true;
         try {
-            Intent intent = AccountManager.newChooseAccountIntent(
-                    null, null, new String[]{"com.google"}, null, null, null, null);
-            startActivityForResult(intent, REQ_PICK_GOOGLE);
-        } catch (Exception e) {
-            emailInput.requestFocus();
+            for (EditText box : codeBoxes) box.setText("");
+        } finally {
+            updatingBoxes = false;
         }
-    }
-
-    @SuppressWarnings("deprecation")
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQ_PICK_GOOGLE && resultCode == RESULT_OK && data != null) {
-            String account = data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME);
-            if (account != null && !account.trim().isEmpty()) {
-                emailInput.setText(account.trim());
-                emailError.setVisibility(View.GONE);
-            }
-        }
-    }
-
-    private void handleEmailContinue() {
-        String email = emailInput.getText().toString().trim().toLowerCase(Locale.ROOT);
-        boolean validGoogle = Patterns.EMAIL_ADDRESS.matcher(email).matches()
-                && (email.endsWith("@gmail.com") || email.endsWith("@googlemail.com"));
-        if (!validGoogle) {
-            emailError.setText("Please enter a valid Google email (@gmail.com)");
-            emailError.setVisibility(View.VISIBLE);
-            emailInput.setBackground(makeInputBg(true));
-            shakeView(emailInput);
-            return;
-        }
-        getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .edit().putString(KEY_EMAIL, email).apply();
-        goToCodeStep();
-    }
-
-    private void goToCodeStep() {
-        hideKeyboard();
-        stepLoginCard.animate().alpha(0f).setDuration(180).withEndAction(() -> {
-            stepLoginCard.setVisibility(View.GONE);
-            stepCodeCard.setVisibility(View.VISIBLE);
-            animateIn(stepCodeCard);
-            codeBoxes[0].requestFocus();
-        }).start();
+        statusText.setVisibility(View.GONE);
+        refreshAllBoxes(false, false);
+        codeBoxes[0].requestFocus();
     }
 
     private void pasteFromClipboard() {
@@ -479,29 +394,54 @@ public class NLOnboardingActivity extends BaseActivity {
         } finally {
             updatingBoxes = false;
         }
-        codeError.setVisibility(View.GONE);
-        refreshAllBoxVisuals(false);
+        statusText.setVisibility(View.GONE);
+        refreshAllBoxes(false, false);
     }
 
     private void verifyAccessCode() {
+        if (verifying) return;
         StringBuilder sb = new StringBuilder(CODE_LEN);
         for (int i = 0; i < CODE_LEN; i++) {
             sb.append(codeBoxes[i].getText().toString().trim().toUpperCase(Locale.ROOT));
         }
-        String entered = sb.toString();
-        if (entered.length() != CODE_LEN || !sha256(entered).equals(EXPECTED_HASH)) {
-            codeError.setText("Invalid access code. Please enter the exact 15-character code.");
-            codeError.setVisibility(View.VISIBLE);
-            refreshAllBoxVisuals(true);
-            shakeView(boxesContainer);
+        final String entered = sb.toString();
+        if (entered.length() != CODE_LEN) {
+            showError("Please enter all 15 characters (" + entered.length() + "/15).");
             return;
         }
 
-        // Save ONLY unlock state (never store the password itself)
-        getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .edit().putBoolean(KEY_UNLOCKED, true).apply();
-        hideKeyboard();
-        openMain();
+        verifying = true;
+        unlockBtn.setEnabled(false);
+        loadingSpinner.setVisibility(View.VISIBLE);
+        statusText.setTextColor(CYAN);
+        statusText.setText("Verifying access code...");
+        statusText.setVisibility(View.VISIBLE);
+
+        cardView.postDelayed(() -> {
+            verifying = false;
+            loadingSpinner.setVisibility(View.GONE);
+            unlockBtn.setEnabled(true);
+            if (!sha256(entered).equals(EXPECTED_HASH)) {
+                showError("Invalid access code. Please check and try again.");
+                return;
+            }
+            refreshAllBoxes(false, true);
+            statusText.setTextColor(SUCCESS_GREEN);
+            statusText.setText("Access granted — Welcome to NL Launcher!");
+            statusText.setVisibility(View.VISIBLE);
+            getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit().putBoolean(KEY_UNLOCKED, true).apply();
+            hideKeyboard();
+            cardView.postDelayed(this::openMain, 380);
+        }, 320);
+    }
+
+    private void showError(String msg) {
+        statusText.setTextColor(ERROR_RED);
+        statusText.setText(msg);
+        statusText.setVisibility(View.VISIBLE);
+        refreshAllBoxes(true, false);
+        shakeView(boxesContainer);
     }
 
     private void openMain() {
@@ -510,33 +450,28 @@ public class NLOnboardingActivity extends BaseActivity {
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 
-    private void updateBoxVisual(int i) {
+    private void updateBoxVisual(int i, boolean error, boolean success) {
         boolean filled = codeBoxes[i].getText().length() > 0;
         boolean focused = codeBoxes[i].isFocused();
-        codeBoxes[i].setBackground(makeBoxBg(focused || filled, false));
+        codeBoxes[i].setBackground(makeBoxBg(focused || filled, error, success));
     }
 
-    private void refreshAllBoxVisuals(boolean errorState) {
+    private void refreshAllBoxes(boolean error, boolean success) {
+        int count = 0;
         for (int i = 0; i < CODE_LEN; i++) {
-            boolean active = codeBoxes[i].isFocused() || codeBoxes[i].getText().length() > 0;
-            codeBoxes[i].setBackground(makeBoxBg(active, errorState));
+            if (codeBoxes[i].getText().length() > 0) count++;
+            updateBoxVisual(i, error, success);
         }
+        counterView.setText(count + " / " + CODE_LEN);
+        counterView.setTextColor(success ? SUCCESS_GREEN : (count == CODE_LEN ? CYAN : 0xFF64748B));
     }
 
-    private GradientDrawable makeInputBg(boolean error) {
+    private GradientDrawable makeBoxBg(boolean active, boolean error, boolean success) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(0xFF020617);
-        d.setCornerRadius(dp(10));
-        d.setStroke(dp(1), error ? 0xFFF87171 : ThemePalette.withAlpha(accentColor, 0.5f));
-        return d;
-    }
-
-    private GradientDrawable makeBoxBg(boolean active, boolean error) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(0xFF020617);
+        d.setColor(0xFF030712);
         d.setCornerRadius(dp(8));
-        int stroke = error ? 0xFFF87171 : (active ? accentColor : 0xFF334155);
-        d.setStroke(dp(active || error ? 2 : 1), stroke);
+        int stroke = success ? SUCCESS_GREEN : (error ? ERROR_RED : (active ? CYAN : 0xFF334155));
+        d.setStroke(dp(active || error || success ? 2 : 1), stroke);
         return d;
     }
 
@@ -548,10 +483,8 @@ public class NLOnboardingActivity extends BaseActivity {
     }
 
     private void shakeView(View v) {
-        ObjectAnimator anim = ObjectAnimator.ofFloat(v, "translationX",
-                0f, -18f, 18f, -14f, 14f, -8f, 8f, 0f);
-        anim.setDuration(360);
-        anim.start();
+        ObjectAnimator.ofFloat(v, "translationX", 0f, -16f, 16f, -12f, 12f, -6f, 6f, 0f)
+                .setDuration(340).start();
     }
 
     private void hideKeyboard() {
