@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">Запустить</string>
     <string name="beta_badge">Бета</string>
@@ -548,7 +548,7 @@
     <string name="ms_device_code_login_desc">Открыть приватный сеанс браузера с уже введённым кодом устройства.</string>
     <string name="ms_webview_login">Открыть встроенный вход</string>
     <string name="ms_webview_option_title">Встроенный WebView</string>
-    <string name="ms_webview_login_desc">Войдите, не покидая LeviLauncher. Используйте этот вариант, если вход через браузер недоступен.</string>
+    <string name="ms_webview_login_desc">Войдите, не покидая NL Launcher. Используйте этот вариант, если вход через браузер недоступен.</string>
     <string name="ms_device_code_title">Вход по коду устройства</string>
     <string name="ms_device_code_instructions">Откройте страницу входа Microsoft по коду устройства, введите этот код и разрешите доступ. LeviLauncher завершит вход автоматически.</string>
     <string name="ms_device_code_label">Код устройства Microsoft</string>
@@ -577,7 +577,7 @@
     <string name="ms_active_badge">Активный</string>
     <string name="ms_account_subtitle_format">ID пользователя: %1$s • Обновлено: %2$s</string>
     <string name="xbox_avatar">Аватар Xbox</string>
-    <string name="launcher_managed_mc_login">Войти в Minecraft с помощью LeviLauncher</string>
+    <string name="launcher_managed_mc_login">Войти в Minecraft с помощью NL Launcher</string>
     <string name="dialog_title_login_required">Требуется вход</string>
     <string name="dialog_message_login_required">Включён вход через лаунчер, но ни один аккаунт не авторизован. Перейдите в «Аккаунты», чтобы войти.</string>
     <string name="go_to_accounts">Аккаунты</string>
@@ -736,7 +736,7 @@
     <string name="mod_menu_keybind_desc">Нажмите, чтобы изменить сочетание клавиш</string>
     <string name="mod_menu_keybind_reset">Сбросить на M</string>
     <string name="mod_menu_keybind_unbound">Не назначено</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Настройки скоро появятся</string>
     <string name="mod_menu_notifications">Уведомления</string>
@@ -757,19 +757,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">Размер кнопки оверлея (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">Непрозрачность оверлея (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">Показывать везде</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">Чувствительность курсора (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">Уровень зума (%)</string>
+    <string name="mod_config_overlay_opacity_percent">Непрозрачность оверлея (%)</string>
+    <string name="mod_config_overlay_show_everywhere">Показывать везде</string>
+    <string name="mod_config_cursor_sensitivity_percent">Чувствительность курсора (%)</string>
+    <string name="mod_config_zoom_level_percent">Уровень зума (%)</string>
     <string name="mod_config_auto_sprint_keybind">Клавиша автоспринта</string>
     <string name="mod_config_zoom_keybind">Клавиша зума</string>
     <string name="mod_config_zoom_transition">Длительность перехода (мс)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">Множитель чувствительности (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">Горизонтальная скорость (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">Вертикальная скорость (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">Множитель чувствительности (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">Горизонтальная скорость (%)</string>
+    <string name="mod_config_gyro_vertical_speed">Вертикальная скорость (%)</string>
     <string name="mod_config_gyro_small_movement_filter">Фильтр малых движений (0 = выкл.)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">Горизонтальная чувствительность (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">Вертикальная чувствительность (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">Горизонтальная чувствительность (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">Вертикальная чувствительность (%)</string>
     <string name="mod_config_gyro_invert_x">Инвертировать горизонтальную ось</string>
     <string name="mod_config_gyro_invert_y">Инвертировать вертикальную ось</string>
     <string name="mod_config_gyro_deadzone">Мёртвая зона</string>
@@ -779,7 +779,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Перетащите, чтобы переместить панель</string>
     <string name="hud_editor_drag_description">Редактор HUD. Перетащите эту область, чтобы переместить панель.</string>
 
@@ -884,7 +884,7 @@
     <string name="about_authors_title">👥 Авторы и сопровождающие</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Автор</string>
-    <string name="about_author_role">Авторы LeviLauncher</string>
+    <string name="about_author_role">Авторы NL Launcher</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Исходный код и открытый исходный код</string>

@@ -8,7 +8,7 @@
      Do not change placeholders or resource attributes. -->
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">تشغيل</string>
     <string name="beta_badge">تجريبي</string>
@@ -554,7 +554,7 @@
     <string name="ms_device_code_login_desc">افتح جلسة متصفح خاصة مع تعبئة رمز الجهاز مسبقًا.</string>
     <string name="ms_webview_login">فتح تسجيل الدخول المدمج</string>
     <string name="ms_webview_option_title">WebView مدمج</string>
-    <string name="ms_webview_login_desc">سجّل الدخول دون مغادرة LeviLauncher. استخدم هذه الطريقة إذا لم تتوفر طريقة المتصفح.</string>
+    <string name="ms_webview_login_desc">سجّل الدخول دون مغادرة NL Launcher. استخدم هذه الطريقة إذا لم تتوفر طريقة المتصفح.</string>
     <string name="ms_device_code_title">تسجيل الدخول برمز الجهاز</string>
     <string name="ms_device_code_instructions">افتح صفحة تسجيل دخول الأجهزة لدى Microsoft وأدخل هذا الرمز ثم وافق على الوصول. سيكمل LeviLauncher العملية تلقائيًا.</string>
     <string name="ms_device_code_label">رمز جهاز Microsoft</string>
@@ -583,7 +583,7 @@
     <string name="ms_active_badge">نشط</string>
     <string name="ms_account_subtitle_format">معرّف المستخدم: %1$s • التحديث: %2$s</string>
     <string name="xbox_avatar">صورة Xbox الرمزية</string>
-    <string name="launcher_managed_mc_login">تسجيل الدخول إلى Minecraft باستخدام LeviLauncher</string>
+    <string name="launcher_managed_mc_login">تسجيل الدخول إلى Minecraft باستخدام NL Launcher</string>
     <string name="dialog_title_login_required">تسجيل الدخول مطلوب</string>
     <string name="dialog_message_login_required">إدارة تسجيل الدخول عبر المشغل مفعّلة، لكن لا يوجد حساب مسجل الدخول. انتقل إلى الحسابات لتسجيل الدخول.</string>
     <string name="go_to_accounts">الحسابات</string>
@@ -742,7 +742,7 @@
     <string name="mod_menu_keybind_desc">اضغط لتغيير اختصار لوحة المفاتيح</string>
     <string name="mod_menu_keybind_reset">إعادة الضبط إلى M</string>
     <string name="mod_menu_keybind_unbound">غير معين</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">الإعدادات ستتوفر قريبًا</string>
     <string name="mod_menu_notifications">الإشعارات</string>
@@ -763,19 +763,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">حجم زر التراكب (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">عتامة التراكب (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">عرض في كل مكان</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">حساسية المؤشر (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">مستوى التقريب (%)</string>
+    <string name="mod_config_overlay_opacity_percent">عتامة التراكب (%)</string>
+    <string name="mod_config_overlay_show_everywhere">عرض في كل مكان</string>
+    <string name="mod_config_cursor_sensitivity_percent">حساسية المؤشر (%)</string>
+    <string name="mod_config_zoom_level_percent">مستوى التقريب (%)</string>
     <string name="mod_config_auto_sprint_keybind">اختصار الركض التلقائي</string>
     <string name="mod_config_zoom_keybind">اختصار التقريب</string>
     <string name="mod_config_zoom_transition">مدة الانتقال (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">مضاعف الحساسية (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">السرعة الأفقية (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">السرعة العمودية (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">مضاعف الحساسية (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">السرعة الأفقية (%)</string>
+    <string name="mod_config_gyro_vertical_speed">السرعة العمودية (%)</string>
     <string name="mod_config_gyro_small_movement_filter">مرشح الحركة الطفيفة (0 = إيقاف)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">الحساسية الأفقية (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">الحساسية العمودية (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">الحساسية الأفقية (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">الحساسية العمودية (%)</string>
     <string name="mod_config_gyro_invert_x">عكس المحور الأفقي</string>
     <string name="mod_config_gyro_invert_y">عكس المحور العمودي</string>
     <string name="mod_config_gyro_deadzone">المنطقة الميتة</string>
@@ -785,7 +785,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">اسحب لتحريك اللوحة</string>
     <string name="hud_editor_drag_description">محرر HUD. اسحب هذه المنطقة لتحريك اللوحة.</string>
 
@@ -890,7 +890,7 @@
     <string name="about_authors_title">👥 المؤلفون والمشرفون</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">المؤلف</string>
-    <string name="about_author_role">مؤلفو LeviLauncher</string>
+    <string name="about_author_role">مؤلفو NL Launcher</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">الشيفرة المصدرية والمصدر المفتوح</string>

@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">启动</string>
     <string name="beta_badge">测试版</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">打开一个已自动填入设备代码的私密浏览器会话。</string>
     <string name="ms_webview_login">打开内嵌登录</string>
     <string name="ms_webview_option_title">内嵌 WebView</string>
-    <string name="ms_webview_login_desc">无需离开 LeviLauncher 即可登录。当浏览器流程不可用时使用此方式。</string>
+    <string name="ms_webview_login_desc">无需离开 NL Launcher 即可登录。当浏览器流程不可用时使用此方式。</string>
     <string name="ms_device_code_title">使用设备代码登录</string>
     <string name="ms_device_code_instructions">打开 Microsoft 设备登录页面，输入此代码，然后批准访问。LeviLauncher 会自动完成后续操作。</string>
     <string name="ms_device_code_label">Microsoft 设备代码</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">当前</string>
     <string name="ms_account_subtitle_format">用户ID：%1$s • 更新：%2$s</string>
     <string name="xbox_avatar">Xbox头像</string>
-    <string name="launcher_managed_mc_login">使用 LeviLauncher 登录 Minecraft</string>
+    <string name="launcher_managed_mc_login">使用 NL Launcher 登录 Minecraft</string>
     <string name="dialog_title_login_required">需要登录</string>
     <string name="dialog_message_login_required">已开启使用启动器登录，但当前未登录。请前往账号管理登录后再启动。</string>
     <string name="go_to_accounts">账号管理</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">点击以更改键盘快捷键</string>
     <string name="mod_menu_keybind_reset">重置为 M</string>
     <string name="mod_menu_keybind_unbound">未绑定</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">设置即将推出</string>
     <string name="mod_menu_notifications">通知</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS：%1$d</string>
     <string name="mod_overlay_cps_value">CPS：%1$d</string>
     <string name="mod_config_overlay_button_size_dp">悬浮按钮大小（dp）</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">悬浮窗透明度（%）</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">始终显示</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">光标灵敏度（%）</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">缩放级别（%）</string>
+    <string name="mod_config_overlay_opacity_percent">悬浮窗透明度（%）</string>
+    <string name="mod_config_overlay_show_everywhere">始终显示</string>
+    <string name="mod_config_cursor_sensitivity_percent">光标灵敏度（%）</string>
+    <string name="mod_config_zoom_level_percent">缩放级别（%）</string>
     <string name="mod_config_auto_sprint_keybind">自动疾跑按键绑定</string>
     <string name="mod_config_zoom_keybind">缩放按键绑定</string>
     <string name="mod_config_zoom_transition">过渡时长 (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">灵敏度倍数（100% = 1x）</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">水平速度 (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">垂直速度 (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">灵敏度倍数（100% = 1x）</string>
+    <string name="mod_config_gyro_horizontal_speed">水平速度 (%)</string>
+    <string name="mod_config_gyro_vertical_speed">垂直速度 (%)</string>
     <string name="mod_config_gyro_small_movement_filter">微小移动过滤（0 = 关闭）</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">水平灵敏度 (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">垂直灵敏度 (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">水平灵敏度 (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">垂直灵敏度 (%)</string>
     <string name="mod_config_gyro_invert_x">反转水平轴</string>
     <string name="mod_config_gyro_invert_y">反转垂直轴</string>
     <string name="mod_config_gyro_deadzone">死区</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">拖动以移动面板</string>
     <string name="hud_editor_drag_description">HUD 编辑器。拖动此区域可移动面板。</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 作者与维护者</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">作者</string>
-    <string name="about_author_role">LeviLauncher 作者</string>
+    <string name="about_author_role">NL Launcher 作者</string>
     <string name="about_afdian">爱发电</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">源代码与开源</string>

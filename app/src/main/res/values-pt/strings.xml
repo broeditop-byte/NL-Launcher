@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">Iniciar</string>
     <string name="beta_badge">Beta</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">Abra uma sessão privada do navegador com o código do dispositivo já preenchido.</string>
     <string name="ms_webview_login">Abrir login incorporado</string>
     <string name="ms_webview_option_title">WebView incorporada</string>
-    <string name="ms_webview_login_desc">Entre sem sair do LeviLauncher. Use esta opção quando o fluxo pelo navegador não estiver disponível.</string>
+    <string name="ms_webview_login_desc">Entre sem sair do NL Launcher. Use esta opção quando o fluxo pelo navegador não estiver disponível.</string>
     <string name="ms_device_code_title">Entrar com código do dispositivo</string>
     <string name="ms_device_code_instructions">Abra a página de login por dispositivo da Microsoft, digite este código e aprove o acesso. O LeviLauncher concluirá automaticamente.</string>
     <string name="ms_device_code_label">Código do dispositivo Microsoft</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">Ativa</string>
     <string name="ms_account_subtitle_format">ID do Usuário: %1$s • Atualizado: %2$s</string>
     <string name="xbox_avatar">Avatar do Xbox</string>
-    <string name="launcher_managed_mc_login">Entre no Minecraft usando o LeviLauncher</string>
+    <string name="launcher_managed_mc_login">Entre no Minecraft usando o NL Launcher</string>
     <string name="dialog_title_login_required">Login necessário</string>
     <string name="dialog_message_login_required">O login está ativado, mas nenhuma conta está conectada. Vá em Contas para entrar.</string>
     <string name="go_to_accounts">Contas</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">Pressione para alterar o atalho de teclado</string>
     <string name="mod_menu_keybind_reset">Redefinir para M</string>
     <string name="mod_menu_keybind_unbound">Não atribuída</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Configurações em breve</string>
     <string name="mod_menu_notifications">Notificações</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">Tamanho do botão de sobreposição (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">Opacidade da sobreposição (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">Mostrar em todos os lugares</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">Sensibilidade do cursor (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">Nível de zoom (%)</string>
+    <string name="mod_config_overlay_opacity_percent">Opacidade da sobreposição (%)</string>
+    <string name="mod_config_overlay_show_everywhere">Mostrar em todos os lugares</string>
+    <string name="mod_config_cursor_sensitivity_percent">Sensibilidade do cursor (%)</string>
+    <string name="mod_config_zoom_level_percent">Nível de zoom (%)</string>
     <string name="mod_config_auto_sprint_keybind">Atalho de corrida automática</string>
     <string name="mod_config_zoom_keybind">Atalho de zoom</string>
     <string name="mod_config_zoom_transition">Duração da transição (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">Multiplicador de sensibilidade (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">Velocidade horizontal (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">Velocidade vertical (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">Multiplicador de sensibilidade (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">Velocidade horizontal (%)</string>
+    <string name="mod_config_gyro_vertical_speed">Velocidade vertical (%)</string>
     <string name="mod_config_gyro_small_movement_filter">Filtro de pequenos movimentos (0 = Desativado)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">Sensibilidade horizontal (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">Sensibilidade vertical (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">Sensibilidade horizontal (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">Sensibilidade vertical (%)</string>
     <string name="mod_config_gyro_invert_x">Inverter eixo horizontal</string>
     <string name="mod_config_gyro_invert_y">Inverter eixo vertical</string>
     <string name="mod_config_gyro_deadzone">Zona morta</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Arraste para mover o painel</string>
     <string name="hud_editor_drag_description">Editor de HUD. Arraste esta área para mover o painel.</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 Autores e Colaboradores</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Autor</string>
-    <string name="about_author_role">Autores do LeviLauncher</string>
+    <string name="about_author_role">Autores do NL Launcher</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Código Fonte e Open Source</string>

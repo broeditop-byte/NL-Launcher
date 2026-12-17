@@ -1,7 +1,8 @@
 package org.levimc.launcher.nltools;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -12,576 +13,955 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.ImageView;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
+import android.widget.EditText;
+import android.widget.GridLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.material.button.MaterialButton;
+import androidx.appcompat.app.AppCompatActivity;
 
-import org.levimc.launcher.ui.activities.BaseActivity;
-
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
-public class NLPixelStudioActivity extends BaseActivity {
+public class NLPixelStudioActivity extends AppCompatActivity {
+    public static final String EXTRA_TOOL_ID = "tool_id";
+    public static final String EXTRA_TOOL_TITLE = "tool_title";
 
-    private static final int REQ_IMPORT_PNG = 9601;
-    private static final int CYAN = 0xFF06B6D4;
+    private static final int REQ_IMPORT_PNG = 401;
+    private static final int REQ_SKIN_TO_TOTEM = 402;
 
-    private String mode = "skin";
-    private String toolTitle = "Pixel Studio";
-    private boolean slimModel = false;
-    private boolean showBackPreview = false;
+    private String toolId = "totem_maker";
+    private String toolTitle = "3D Totem Creator";
 
     private NLPixelCanvasView canvasView;
-    private ImageView previewImage;
-    private TextView infoText;
-    private View colorSwatch;
+    private NLPreview3DView preview3DView;
+    private TextView infoLabel;
 
-    private static final int[] PALETTE = {
-            0xFF06B6D4, 0xFF3B82F6, 0xFF8B5CF6, 0xFFEC4899,
-            0xFFEF4444, 0xFFF59E0B, 0xFF10B981, 0xFFFFFFFF,
-            0xFF94A3B8, 0xFF334155, 0xFF000000, 0xFFFCD5B5,
-            0xFF8D5524, 0xFF4ADE80, 0xFFFACC15, 0xFF1D4ED8
-    };
+    private View activeColorDot;
+    private TextView activeColorHex;
+    private GridLayout paletteGrid;
 
-    @Override
-    protected boolean shouldSkipNavBar() {
-        return true;
-    }
+    private final List<Integer> paletteColors = new ArrayList<>();
+    private final List<TextView> toolButtons = new ArrayList<>();
+    private final List<TextView> brushButtons = new ArrayList<>();
+    private TextView btnMirror, btnGrid, btnMode3D, btnMode2D, btnSpin;
+
+    private int default3DMode = NLPreview3DView.MODE_2D;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mode = getIntent().getStringExtra("nl_tool_mode");
-        toolTitle = getIntent().getStringExtra("nl_tool_title");
-        if (mode == null) mode = "skin";
-        if (toolTitle == null) toolTitle = "NL Pixel Studio";
+        String tId = getIntent().getStringExtra(EXTRA_TOOL_ID);
+        if (tId == null) tId = getIntent().getStringExtra("mode");
+        if (tId != null && !tId.isEmpty()) toolId = tId;
 
-        setContentView(buildRoot());
+        String tTitle = getIntent().getStringExtra(EXTRA_TOOL_TITLE);
+        if (tTitle != null && !tTitle.isEmpty()) toolTitle = tTitle;
+        else toolTitle = formatTitle(toolId);
+
+        initDefaultPalette();
+        buildUi();
         loadInitialTemplate();
     }
 
-    private View buildRoot() {
+    private void initDefaultPalette() {
+        int[] defaults = new int[]{
+                0xFF06B6D4, 0xFF3B82F6, 0xFF8B5CF6, 0xFFEC4899,
+                0xFFEF4444, 0xFFF97316, 0xFFEAB308, 0xFF22C55E,
+                0xFF10B981, 0xFFFFFFFF, 0xFF94A3B8, 0xFF334155,
+                0xFF0F172A, 0xFFFDE68A, 0xFF92400E, 0xFF1D4ED8
+        };
+        for (int c : defaults) paletteColors.add(c);
+    }
+
+    private int dp(int v) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
+    }
+
+    private GradientDrawable pill(int fill, int stroke, int radiusDp) {
+        GradientDrawable gd = new GradientDrawable();
+        gd.setColor(fill);
+        gd.setCornerRadius(dp(radiusDp));
+        if (stroke != 0) gd.setStroke(dp(1), stroke);
+        return gd;
+    }
+
+    private void animateTap(View v) {
+        v.animate().scaleX(0.92f).scaleY(0.92f).setDuration(75).withEndAction(() ->
+                v.animate().scaleX(1f).scaleY(1f).setDuration(140).setInterpolator(new OvershootInterpolator(1.6f)).start()
+        ).start();
+    }
+
+    private TextView makeTopBtn(String label, boolean accent, View.OnClickListener onClick) {
+        TextView tv = new TextView(this);
+        tv.setText(label);
+        tv.setTextSize(12f);
+        tv.setTypeface(null, Typeface.BOLD);
+        tv.setTextColor(accent ? 0xFF061018 : 0xFFE2E8F0);
+        tv.setBackground(pill(accent ? 0xFF06B6D4 : 0xFF162033, accent ? 0xFF67E8F9 : 0xFF27364F, 10));
+        tv.setPadding(dp(11), dp(7), dp(11), dp(7));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.setMarginStart(dp(6));
+        tv.setLayoutParams(lp);
+        tv.setOnClickListener(v -> {
+            animateTap(v);
+            onClick.onClick(v);
+        });
+        return tv;
+    }
+
+    private TextView makeSideBtn(String label, View.OnClickListener onClick) {
+        TextView tv = new TextView(this);
+        tv.setText(label);
+        tv.setTextSize(12f);
+        tv.setTypeface(null, Typeface.BOLD);
+        tv.setGravity(Gravity.CENTER);
+        tv.setTextColor(0xFFE2E8F0);
+        tv.setBackground(pill(0xFF162033, 0xFF27364F, 9));
+        tv.setPadding(dp(8), dp(8), dp(8), dp(8));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(6);
+        tv.setLayoutParams(lp);
+        tv.setOnClickListener(v -> {
+            animateTap(v);
+            onClick.onClick(v);
+        });
+        return tv;
+    }
+
+    private void buildUi() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF060913);
+        root.setBackgroundColor(0xFF060B14);
+        root.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
 
-        // Top Bar
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackgroundColor(0xFF0B1120);
-        bar.setPadding(dp(12), dp(8), dp(12), dp(8));
+        // TOP BAR
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setOrientation(LinearLayout.HORIZONTAL);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        topBar.setBackgroundColor(0xFF0B1322);
+        topBar.setPadding(dp(10), dp(8), dp(10), dp(8));
 
-        TextView back = new TextView(this);
-        back.setText("←");
-        back.setTextColor(Color.WHITE);
-        back.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-        back.setPadding(dp(6), dp(4), dp(12), dp(4));
-        back.setOnClickListener(v -> finish());
-        bar.addView(back);
+        TextView backBtn = new TextView(this);
+        backBtn.setText("←");
+        backBtn.setTextSize(18f);
+        backBtn.setTypeface(null, Typeface.BOLD);
+        backBtn.setTextColor(0xFFFFFFFF);
+        backBtn.setBackground(pill(0xFF162033, 0xFF27364F, 10));
+        backBtn.setPadding(dp(11), dp(4), dp(11), dp(6));
+        backBtn.setOnClickListener(v -> {
+            animateTap(v);
+            finish();
+        });
+        topBar.addView(backBtn);
 
-        TextView title = new TextView(this);
-        title.setText(toolTitle);
-        title.setTextColor(CYAN);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        title.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        bar.addView(title);
+        TextView titleView = new TextView(this);
+        titleView.setText("  " + toolTitle);
+        titleView.setTextSize(15f);
+        titleView.setTypeface(null, Typeface.BOLD);
+        titleView.setTextColor(0xFF22D3EE);
+        titleView.setSingleLine(true);
+        topBar.addView(titleView);
 
-        bar.addView(topAction("Import PNG", 0xFF1E293B, Color.WHITE, v -> openImagePicker()));
-        bar.addView(topAction("Undo", 0xFF1E293B, Color.WHITE, v -> canvasView.undo()));
-        bar.addView(topAction("Redo", 0xFF1E293B, Color.WHITE, v -> canvasView.redo()));
-        bar.addView(topAction("Reset", 0xFF1E293B, Color.WHITE, v -> loadInitialTemplate()));
-        bar.addView(topAction("Export PNG", 0xFF1E293B, Color.WHITE, v -> exportPng()));
-        bar.addView(topAction("Export .mcpack", CYAN, 0xFF04131C, v -> exportMcpack()));
+        HorizontalScrollView actionsScroll = new HorizontalScrollView(this);
+        actionsScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout.LayoutParams asLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        asLp.setMarginStart(dp(8));
+        actionsScroll.setLayoutParams(asLp);
 
-        root.addView(bar);
+        LinearLayout actionsRow = new LinearLayout(this);
+        actionsRow.setOrientation(LinearLayout.HORIZONTAL);
+        actionsRow.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
 
-        // Main Workspace (Left: Tools+Palette, Center: Canvas, Right: Live Preview & Actions)
-        LinearLayout work = new LinearLayout(this);
-        work.setOrientation(LinearLayout.HORIZONTAL);
-        work.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        // Left Tools Strip
-        ScrollView leftScroll = new ScrollView(this);
-        leftScroll.setBackgroundColor(0xFF090F1E);
-        leftScroll.setLayoutParams(new LinearLayout.LayoutParams(dp(135), LinearLayout.LayoutParams.MATCH_PARENT));
-        LinearLayout left = new LinearLayout(this);
-        left.setOrientation(LinearLayout.VERTICAL);
-        left.setPadding(dp(8), dp(8), dp(8), dp(8));
-
-        colorSwatch = new View(this);
-        GradientDrawable swBg = new GradientDrawable();
-        swBg.setColor(CYAN);
-        swBg.setCornerRadius(dp(8));
-        swBg.setStroke(dp(1), Color.WHITE);
-        colorSwatch.setBackground(swBg);
-        LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(26));
-        swLp.bottomMargin = dp(8);
-        colorSwatch.setLayoutParams(swLp);
-        left.addView(colorSwatch);
-
-        left.addView(toolBtn("Pencil", v -> canvasView.setTool(NLPixelCanvasView.Tool.PENCIL)));
-        left.addView(toolBtn("Eraser", v -> canvasView.setTool(NLPixelCanvasView.Tool.ERASER)));
-        left.addView(toolBtn("Fill", v -> canvasView.setTool(NLPixelCanvasView.Tool.FILL)));
-        left.addView(toolBtn("Picker", v -> canvasView.setTool(NLPixelCanvasView.Tool.EYEDROPPER)));
-        left.addView(toolBtn("Pan", v -> canvasView.setTool(NLPixelCanvasView.Tool.PAN)));
-        left.addView(toolBtn("Mirror X", v -> {
-            canvasView.setMirrorX(!canvasView.isMirrorX());
-            Toast.makeText(this, "Mirror X: " + (canvasView.isMirrorX() ? "ON" : "OFF"), Toast.LENGTH_SHORT).show();
-        }));
-        left.addView(toolBtn("Grid On/Off", v -> canvasView.setShowGrid(!canvasView.isShowGrid())));
-        left.addView(toolBtn("Zoom +", v -> canvasView.setZoom(canvasView.getZoom() * 1.35f)));
-        left.addView(toolBtn("Zoom -", v -> canvasView.setZoom(canvasView.getZoom() / 1.35f)));
-
-        // Palette Grid (4 columns)
-        for (int i = 0; i < PALETTE.length; i += 4) {
-            LinearLayout pRow = new LinearLayout(this);
-            pRow.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(24));
-            pLp.topMargin = dp(4);
-            pRow.setLayoutParams(pLp);
-            for (int j = 0; j < 4; j++) {
-                final int c = PALETTE[i + j];
-                View cell = new View(this);
-                GradientDrawable cbg = new GradientDrawable();
-                cbg.setColor(c);
-                cbg.setCornerRadius(dp(4));
-                cbg.setStroke(1, 0xFF475569);
-                cell.setBackground(cbg);
-                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f);
-                if (j < 3) clp.rightMargin = dp(3);
-                cell.setLayoutParams(clp);
-                cell.setOnClickListener(v -> {
-                    canvasView.setActiveColor(c);
-                    updateSwatch(c);
-                });
-                pRow.addView(cell);
-            }
-            left.addView(pRow);
+        if (isTotemTool()) {
+            actionsRow.addView(makeTopBtn("Skin → Totem", true, v -> pickImage(REQ_SKIN_TO_TOTEM)));
         }
-        leftScroll.addView(left);
-        work.addView(leftScroll);
+        actionsRow.addView(makeTopBtn("Import PNG", false, v -> pickImage(REQ_IMPORT_PNG)));
+        actionsRow.addView(makeTopBtn("Undo", false, v -> {
+            if (!canvasView.undo()) Toast.makeText(this, "Nothing to undo", Toast.LENGTH_SHORT).show();
+        }));
+        actionsRow.addView(makeTopBtn("Redo", false, v -> {
+            if (!canvasView.redo()) Toast.makeText(this, "Nothing to redo", Toast.LENGTH_SHORT).show();
+        }));
+        actionsRow.addView(makeTopBtn("Reset", false, v -> loadInitialTemplate()));
+        actionsRow.addView(makeTopBtn("Export PNG", false, v -> exportPng()));
+        actionsRow.addView(makeTopBtn("Export .mcpack", true, v -> exportMcpack()));
 
-        // Center Canvas
+        actionsScroll.addView(actionsRow);
+        topBar.addView(actionsScroll);
+        root.addView(topBar);
+
+        // MAIN WORKSPACE (3 COLUMNS)
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.HORIZONTAL);
+        body.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        // LEFT TOOLBAR
+        ScrollView leftScroll = new ScrollView(this);
+        leftScroll.setBackgroundColor(0xFF0A111F);
+        leftScroll.setLayoutParams(new LinearLayout.LayoutParams(dp(158), LinearLayout.LayoutParams.MATCH_PARENT));
+        LinearLayout leftCol = new LinearLayout(this);
+        leftCol.setOrientation(LinearLayout.VERTICAL);
+        leftCol.setPadding(dp(8), dp(8), dp(8), dp(14));
+
+        // Active Color Header Card (Replaces broken blank cyan button!)
+        LinearLayout colorCard = new LinearLayout(this);
+        colorCard.setOrientation(LinearLayout.HORIZONTAL);
+        colorCard.setGravity(Gravity.CENTER_VERTICAL);
+        colorCard.setBackground(pill(0xFF131D30, 0xFF06B6D4, 10));
+        colorCard.setPadding(dp(8), dp(7), dp(8), dp(7));
+        LinearLayout.LayoutParams ccLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        ccLp.bottomMargin = dp(8);
+        colorCard.setLayoutParams(ccLp);
+
+        activeColorDot = new View(this);
+        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(24), dp(24));
+        dotLp.setMarginEnd(dp(8));
+        activeColorDot.setLayoutParams(dotLp);
+        colorCard.addView(activeColorDot);
+
+        LinearLayout colorMeta = new LinearLayout(this);
+        colorMeta.setOrientation(LinearLayout.VERTICAL);
+        colorMeta.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        TextView colorLbl = new TextView(this);
+        colorLbl.setText("Active Color");
+        colorLbl.setTextSize(10f);
+        colorLbl.setTextColor(0xFF94A3B8);
+        colorMeta.addView(colorLbl);
+
+        activeColorHex = new TextView(this);
+        activeColorHex.setText("#06B6D4");
+        activeColorHex.setTextSize(12f);
+        activeColorHex.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        activeColorHex.setTextColor(0xFFFFFFFF);
+        colorMeta.addView(activeColorHex);
+        colorCard.addView(colorMeta);
+
+        colorCard.setOnClickListener(v -> {
+            animateTap(v);
+            showCustomColorPickerDialog();
+        });
+        leftCol.addView(colorCard);
+
+        // Tools Section
+        addSectionLabel(leftCol, "TOOLS");
+        String[] toolNames = new String[]{"✎ Pencil", "⌫ Eraser", "▧ Fill", "◎ Picker", "✥ Pan"};
+        for (int i = 0; i < toolNames.length; i++) {
+            final int toolIdx = i;
+            TextView tb = makeSideBtn(toolNames[i], v -> selectTool(toolIdx));
+            toolButtons.add(tb);
+            leftCol.addView(tb);
+        }
+
+        // Brush Size Row
+        addSectionLabel(leftCol, "BRUSH SIZE");
+        LinearLayout brushRow = new LinearLayout(this);
+        brushRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams brLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        brLp.bottomMargin = dp(8);
+        brushRow.setLayoutParams(brLp);
+        for (int sz = 1; sz <= 3; sz++) {
+            final int fSz = sz;
+            TextView bb = new TextView(this);
+            bb.setText(sz + "px");
+            bb.setTextSize(11f);
+            bb.setTypeface(null, Typeface.BOLD);
+            bb.setGravity(Gravity.CENTER);
+            bb.setPadding(0, dp(6), 0, dp(6));
+            LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            if (sz > 1) bLp.setMarginStart(dp(4));
+            bb.setLayoutParams(bLp);
+            bb.setOnClickListener(v -> {
+                animateTap(v);
+                selectBrushSize(fSz);
+            });
+            brushButtons.add(bb);
+            brushRow.addView(bb);
+        }
+        leftCol.addView(brushRow);
+
+        // Options Section
+        addSectionLabel(leftCol, "CANVAS");
+        btnMirror = makeSideBtn("Mirror X: OFF", v -> {
+            boolean next = !canvasView.isMirrorX();
+            canvasView.setMirrorX(next);
+            updateToggleStyle(btnMirror, "Mirror X: " + (next ? "ON" : "OFF"), next);
+        });
+        leftCol.addView(btnMirror);
+
+        btnGrid = makeSideBtn("Grid: ON", v -> {
+            boolean next = !canvasView.isShowGrid();
+            canvasView.setShowGrid(next);
+            updateToggleStyle(btnGrid, "Grid: " + (next ? "ON" : "OFF"), next);
+        });
+        leftCol.addView(btnGrid);
+
+        LinearLayout zoomRow = new LinearLayout(this);
+        zoomRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams zrLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        zrLp.bottomMargin = dp(8);
+        zoomRow.setLayoutParams(zrLp);
+        TextView zIn = makeSideBtn("Zoom +", v -> canvasView.zoomIn());
+        zIn.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        TextView zOut = makeSideBtn("Zoom -", v -> canvasView.zoomOut());
+        LinearLayout.LayoutParams zoLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        zoLp.setMarginStart(dp(4));
+        zOut.setLayoutParams(zoLp);
+        zoomRow.addView(zIn);
+        zoomRow.addView(zOut);
+        leftCol.addView(zoomRow);
+
+        // Palette Section + Custom Color Add Button
+        addSectionLabel(leftCol, "COLORS");
+        TextView customColorBtn = makeSideBtn("+ Custom Color", v -> showCustomColorPickerDialog());
+        customColorBtn.setBackground(pill(0xFF0E2A3A, 0xFF06B6D4, 9));
+        customColorBtn.setTextColor(0xFF67E8F9);
+        leftCol.addView(customColorBtn);
+
+        paletteGrid = new GridLayout(this);
+        paletteGrid.setColumnCount(4);
+        paletteGrid.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        leftCol.addView(paletteGrid);
+
+        leftScroll.addView(leftCol);
+        body.addView(leftScroll);
+
+        // CENTER CANVAS
         canvasView = new NLPixelCanvasView(this);
         canvasView.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
-        canvasView.setListener(new NLPixelCanvasView.OnChangeListener() {
-            @Override public void onBitmapChanged(Bitmap bmp) { updatePreview(bmp); }
-            @Override public void onColorPicked(int color) { updateSwatch(color); }
+        canvasView.setListener(new NLPixelCanvasView.OnCanvasChangeListener() {
+            @Override
+            public void onBitmapChanged(Bitmap bitmap) {
+                preview3DView.setSourceBitmap(bitmap);
+                updateInfoLabel(bitmap);
+            }
+            @Override
+            public void onColorPicked(int color) {
+                selectColor(color);
+                selectTool(NLPixelCanvasView.TOOL_PENCIL);
+            }
         });
-        work.addView(canvasView);
+        body.addView(canvasView);
 
-        // Right Preview & Mode Actions
-        ScrollView rightScroll = new ScrollView(this);
-        rightScroll.setBackgroundColor(0xFF090F1E);
-        rightScroll.setLayoutParams(new LinearLayout.LayoutParams(dp(190), LinearLayout.LayoutParams.MATCH_PARENT));
-        LinearLayout right = new LinearLayout(this);
-        right.setOrientation(LinearLayout.VERTICAL);
-        right.setPadding(dp(10), dp(10), dp(10), dp(10));
-        right.setGravity(Gravity.CENTER_HORIZONTAL);
+        // RIGHT LIVE 3D / 2D PREVIEW PANEL
+        LinearLayout rightCol = new LinearLayout(this);
+        rightCol.setOrientation(LinearLayout.VERTICAL);
+        rightCol.setBackgroundColor(0xFF0A111F);
+        rightCol.setPadding(dp(8), dp(8), dp(8), dp(8));
+        rightCol.setLayoutParams(new LinearLayout.LayoutParams(dp(196), LinearLayout.LayoutParams.MATCH_PARENT));
 
         TextView pvTitle = new TextView(this);
-        pvTitle.setText("Live Preview");
-        pvTitle.setTextColor(CYAN);
-        pvTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        pvTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        right.addView(pvTitle);
+        pvTitle.setText("Live 3D / 2D Preview");
+        pvTitle.setTextSize(13f);
+        pvTitle.setTypeface(null, Typeface.BOLD);
+        pvTitle.setTextColor(0xFF22D3EE);
+        pvTitle.setPadding(0, 0, 0, dp(6));
+        rightCol.addView(pvTitle);
 
-        previewImage = new ImageView(this);
-        previewImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        previewImage.setBackgroundColor(0xFF050814);
-        LinearLayout.LayoutParams pvLp = new LinearLayout.LayoutParams(dp(160), dp(160));
-        pvLp.topMargin = dp(8);
+        // 3D | 2D | Spin Row
+        LinearLayout modeRow = new LinearLayout(this);
+        modeRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams mrLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        mrLp.bottomMargin = dp(8);
+        modeRow.setLayoutParams(mrLp);
+
+        btnMode3D = new TextView(this);
+        btnMode3D.setText("3D");
+        btnMode3D.setTextSize(11f);
+        btnMode3D.setTypeface(null, Typeface.BOLD);
+        btnMode3D.setGravity(Gravity.CENTER);
+        btnMode3D.setPadding(0, dp(6), 0, dp(6));
+        btnMode3D.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        btnMode3D.setOnClickListener(v -> {
+            animateTap(v);
+            setPreviewMode(default3DMode == NLPreview3DView.MODE_2D ? NLPreview3DView.MODE_BLOCK_3D : default3DMode);
+        });
+
+        btnMode2D = new TextView(this);
+        btnMode2D.setText("2D");
+        btnMode2D.setTextSize(11f);
+        btnMode2D.setTypeface(null, Typeface.BOLD);
+        btnMode2D.setGravity(Gravity.CENTER);
+        btnMode2D.setPadding(0, dp(6), 0, dp(6));
+        LinearLayout.LayoutParams m2Lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        m2Lp.setMarginStart(dp(4));
+        btnMode2D.setLayoutParams(m2Lp);
+        btnMode2D.setOnClickListener(v -> {
+            animateTap(v);
+            setPreviewMode(isHudTool() ? NLPreview3DView.MODE_HUD_2D : NLPreview3DView.MODE_2D);
+        });
+
+        btnSpin = new TextView(this);
+        btnSpin.setText("Spin");
+        btnSpin.setTextSize(11f);
+        btnSpin.setTypeface(null, Typeface.BOLD);
+        btnSpin.setGravity(Gravity.CENTER);
+        btnSpin.setPadding(0, dp(6), 0, dp(6));
+        LinearLayout.LayoutParams spLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        spLp.setMarginStart(dp(4));
+        btnSpin.setLayoutParams(spLp);
+        btnSpin.setOnClickListener(v -> {
+            animateTap(v);
+            boolean next = !preview3DView.isAutoSpin();
+            preview3DView.setAutoSpin(next);
+            updateToggleStyle(btnSpin, "Spin", next);
+        });
+
+        modeRow.addView(btnMode3D);
+        modeRow.addView(btnMode2D);
+        modeRow.addView(btnSpin);
+        rightCol.addView(modeRow);
+
+        preview3DView = new NLPreview3DView(this);
+        preview3DView.setBackground(pill(0xFF070C16, 0xFF1E3A5F, 12));
+        LinearLayout.LayoutParams pvLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
         pvLp.bottomMargin = dp(8);
-        previewImage.setLayoutParams(pvLp);
-        right.addView(previewImage);
+        preview3DView.setLayoutParams(pvLp);
+        rightCol.addView(preview3DView);
 
-        infoText = new TextView(this);
-        infoText.setTextColor(0xFF94A3B8);
-        infoText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        infoText.setGravity(Gravity.CENTER);
-        infoText.setPadding(dp(4), dp(4), dp(4), dp(10));
-        right.addView(infoText);
+        infoLabel = new TextView(this);
+        infoLabel.setText("Drag preview to rotate 3D");
+        infoLabel.setTextSize(11f);
+        infoLabel.setGravity(Gravity.CENTER);
+        infoLabel.setTextColor(0xFF94A3B8);
+        rightCol.addView(infoLabel);
 
-        // Mode-specific real tools
-        if (mode.equals("skin") || mode.equals("skin_3d")) {
-            right.addView(toolBtn("Classic / Slim", v -> {
-                slimModel = !slimModel;
-                updatePreview(canvasView.getBitmap());
-            }));
-            right.addView(toolBtn("Front / Back", v -> {
-                showBackPreview = !showBackPreview;
-                updatePreview(canvasView.getBitmap());
-            }));
-            right.addView(toolBtn("Convert to Totem", v -> {
-                Bitmap totem = skinToTotem(canvasView.getBitmap());
-                mode = "totem";
-                canvasView.setBitmap(totem);
-                Toast.makeText(this, "Converted skin into 16x16 Totem!", Toast.LENGTH_SHORT).show();
-            }));
-        } else if (mode.equals("totem")) {
-            right.addView(toolBtn("Import Skin -> Totem", v -> openImagePicker()));
-        } else if (mode.equals("bg_remove")) {
-            right.addView(toolBtn("Remove Background", v -> {
-                canvasView.pushUndoState(canvasView.snapshot());
-                canvasView.setBitmap(removeEdgeBackground(canvasView.getBitmap()));
-            }));
-        } else if (mode.equals("res_convert")) {
-            right.addView(toolBtn("Scale 16x16", v -> scaleCanvas(16)));
-            right.addView(toolBtn("Scale 32x32", v -> scaleCanvas(32)));
-            right.addView(toolBtn("Scale 64x64", v -> scaleCanvas(64)));
-        } else if (mode.equals("recolor")) {
-            right.addView(toolBtn("Tint Cyan", v -> tintCanvas(0xFF06B6D4)));
-            right.addView(toolBtn("Tint Gold", v -> tintCanvas(0xFFF59E0B)));
-            right.addView(toolBtn("Tint Crimson", v -> tintCanvas(0xFFEF4444)));
+        body.addView(rightCol);
+        root.addView(body);
+
+        setContentView(root);
+
+        // Smooth entrance animation
+        root.setAlpha(0f);
+        root.animate().alpha(1f).setDuration(220).setInterpolator(new DecelerateInterpolator()).start();
+
+        selectTool(NLPixelCanvasView.TOOL_PENCIL);
+        selectBrushSize(1);
+        updateToggleStyle(btnMirror, "Mirror X: OFF", false);
+        updateToggleStyle(btnGrid, "Grid: ON", true);
+        selectColor(0xFF06B6D4);
+    }
+
+    private void addSectionLabel(LinearLayout parent, String text) {
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextSize(10f);
+        tv.setTypeface(null, Typeface.BOLD);
+        tv.setTextColor(0xFF64748B);
+        tv.setPadding(dp(2), dp(6), 0, dp(4));
+        parent.addView(tv);
+    }
+
+    private void updateToggleStyle(TextView tv, String label, boolean active) {
+        tv.setText(label);
+        tv.setTextColor(active ? 0xFF061018 : 0xFFCBD5E1);
+        tv.setBackground(pill(active ? 0xFF06B6D4 : 0xFF162033, active ? 0xFF67E8F9 : 0xFF27364F, 9));
+    }
+
+    private void selectTool(int toolIdx) {
+        canvasView.setTool(toolIdx);
+        for (int i = 0; i < toolButtons.size(); i++) {
+            boolean active = (i == toolIdx);
+            TextView tb = toolButtons.get(i);
+            tb.setTextColor(active ? 0xFF061018 : 0xFFE2E8F0);
+            tb.setBackground(pill(active ? 0xFF06B6D4 : 0xFF162033, active ? 0xFF67E8F9 : 0xFF27364F, 9));
+        }
+    }
+
+    private void selectBrushSize(int size) {
+        canvasView.setBrushSize(size);
+        for (int i = 0; i < brushButtons.size(); i++) {
+            boolean active = (i + 1 == size);
+            TextView bb = brushButtons.get(i);
+            bb.setTextColor(active ? 0xFF061018 : 0xFFCBD5E1);
+            bb.setBackground(pill(active ? 0xFF06B6D4 : 0xFF162033, active ? 0xFF67E8F9 : 0xFF27364F, 8));
+        }
+    }
+
+    private void selectColor(int color) {
+        canvasView.setColor(color);
+        activeColorDot.setBackground(pill(color, 0xFFFFFFFF, 12));
+        activeColorHex.setText(String.format("#%06X", (0xFFFFFF & color)));
+        rebuildPaletteGrid();
+    }
+
+    private void rebuildPaletteGrid() {
+        paletteGrid.removeAllViews();
+        int active = canvasView.getColor();
+        int sw = dp(31);
+        for (int c : paletteColors) {
+            boolean isSelected = ((c & 0xFFFFFF) == (active & 0xFFFFFF));
+            TextView swatch = new TextView(this);
+            swatch.setGravity(Gravity.CENTER);
+            swatch.setText(isSelected ? "✓" : "");
+            swatch.setTextSize(13f);
+            swatch.setTypeface(null, Typeface.BOLD);
+            int lum = (Color.red(c) * 299 + Color.green(c) * 587 + Color.blue(c) * 114) / 1000;
+            swatch.setTextColor(lum > 150 ? 0xFF000000 : 0xFFFFFFFF);
+
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(c);
+            bg.setCornerRadius(dp(7));
+            bg.setStroke(dp(isSelected ? 2 : 1), isSelected ? 0xFFFFFFFF : 0x44FFFFFF);
+            swatch.setBackground(bg);
+
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = sw;
+            lp.height = sw;
+            lp.setMargins(dp(2), dp(2), dp(2), dp(2));
+            swatch.setLayoutParams(lp);
+            swatch.setOnClickListener(v -> {
+                animateTap(v);
+                selectColor(c);
+                if (canvasView.getTool() == NLPixelCanvasView.TOOL_ERASER || canvasView.getTool() == NLPixelCanvasView.TOOL_PAN) {
+                    selectTool(NLPixelCanvasView.TOOL_PENCIL);
+                }
+            });
+            paletteGrid.addView(swatch);
+        }
+    }
+
+    private void showCustomColorPickerDialog() {
+        int cur = canvasView.getColor();
+        final int[] rgb = new int[]{Color.red(cur), Color.green(cur), Color.blue(cur)};
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundColor(0xFF0D1526);
+        box.setPadding(dp(18), dp(16), dp(18), dp(12));
+
+        View previewBox = new View(this);
+        previewBox.setBackground(pill(cur, 0xFFFFFFFF, 12));
+        LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(52));
+        pLp.bottomMargin = dp(12);
+        previewBox.setLayoutParams(pLp);
+        box.addView(previewBox);
+
+        EditText hexEdit = new EditText(this);
+        hexEdit.setText(String.format("#%06X", (0xFFFFFF & cur)));
+        hexEdit.setTextColor(0xFFFFFFFF);
+        hexEdit.setBackground(pill(0xFF162033, 0xFF334155, 8));
+        hexEdit.setPadding(dp(10), dp(8), dp(10), dp(8));
+        hexEdit.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
+        box.addView(hexEdit);
+
+        String[] names = new String[]{"Red", "Green", "Blue"};
+        int[] labelCols = new int[]{0xFFEF4444, 0xFF22C55E, 0xFF3B82F6};
+        SeekBar[] bars = new SeekBar[3];
+        TextView[] vals = new TextView[3];
+        final boolean[] updating = new boolean[]{false};
+
+        for (int i = 0; i < 3; i++) {
+            final int idx = i;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(0, dp(8), 0, 0);
+
+            TextView lbl = new TextView(this);
+            lbl.setText(names[i]);
+            lbl.setTextColor(labelCols[i]);
+            lbl.setTypeface(null, Typeface.BOLD);
+            lbl.setWidth(dp(50));
+            row.addView(lbl);
+
+            SeekBar sb = new SeekBar(this);
+            sb.setMax(255);
+            sb.setProgress(rgb[i]);
+            sb.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            bars[i] = sb;
+            row.addView(sb);
+
+            TextView vt = new TextView(this);
+            vt.setText(String.valueOf(rgb[i]));
+            vt.setTextColor(0xFFE2E8F0);
+            vt.setWidth(dp(34));
+            vt.setGravity(Gravity.END);
+            vals[i] = vt;
+            row.addView(vt);
+
+            sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override
+                public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                    rgb[idx] = progress;
+                    vals[idx].setText(String.valueOf(progress));
+                    int col = Color.rgb(rgb[0], rgb[1], rgb[2]);
+                    previewBox.setBackground(pill(col, 0xFFFFFFFF, 12));
+                    if (!updating[0]) {
+                        updating[0] = true;
+                        hexEdit.setText(String.format("#%06X", (0xFFFFFF & col)));
+                        updating[0] = false;
+                    }
+                }
+                @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+                @Override public void onStopTrackingTouch(SeekBar seekBar) {}
+            });
+            box.addView(row);
         }
 
-        rightScroll.addView(right);
-        work.addView(rightScroll);
-        root.addView(work);
-        return root;
+        hexEdit.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int a) {}
+            @Override public void onTextChanged(CharSequence s, int st, int b, int c) {}
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (updating[0]) return;
+                String raw = s.toString().trim();
+                if (!raw.startsWith("#")) raw = "#" + raw;
+                if (raw.length() == 7) {
+                    try {
+                        int parsed = Color.parseColor(raw);
+                        updating[0] = true;
+                        bars[0].setProgress(Color.red(parsed));
+                        bars[1].setProgress(Color.green(parsed));
+                        bars[2].setProgress(Color.blue(parsed));
+                        previewBox.setBackground(pill(parsed, 0xFFFFFFFF, 12));
+                        updating[0] = false;
+                    } catch (Exception ignored) {}
+                }
+            }
+        });
+
+        new AlertDialog.Builder(this)
+                .setTitle("Custom Color Picker")
+                .setView(box)
+                .setPositiveButton("Use & Add to Palette", (d, w) -> {
+                    int chosen = Color.rgb(rgb[0], rgb[1], rgb[2]);
+                    if (!paletteColors.contains(chosen)) {
+                        paletteColors.add(chosen);
+                    }
+                    selectColor(chosen);
+                })
+                .setNeutralButton("Use Only", (d, w) -> {
+                    selectColor(Color.rgb(rgb[0], rgb[1], rgb[2]));
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void setPreviewMode(int m) {
+        preview3DView.setMode(m);
+        boolean is3D = (m != NLPreview3DView.MODE_2D && m != NLPreview3DView.MODE_HUD_2D);
+        updateToggleStyle(btnMode3D, "3D", is3D);
+        updateToggleStyle(btnMode2D, "2D", !is3D);
+        btnSpin.setVisibility(is3D ? View.VISIBLE : View.GONE);
+        updateToggleStyle(btnSpin, "Spin", preview3DView.isAutoSpin());
+        updateInfoLabel(canvasView.getBitmap());
+    }
+
+    private void updateInfoLabel(Bitmap bmp) {
+        if (bmp == null) return;
+        boolean is3D = (preview3DView.getMode() != NLPreview3DView.MODE_2D && preview3DView.getMode() != NLPreview3DView.MODE_HUD_2D);
+        infoLabel.setText(bmp.getWidth() + " x " + bmp.getHeight() + " px\n" + (is3D ? "Drag to rotate 3D" : "Crisp 2D Preview"));
+    }
+
+    private boolean isTotemTool() {
+        return toolId.contains("totem");
+    }
+
+    private boolean isSkinTool() {
+        return toolId.contains("skin") && !toolId.contains("totem");
+    }
+
+    private boolean isCapeTool() {
+        return toolId.contains("cape");
+    }
+
+    private boolean isHudTool() {
+        return toolId.contains("heart") || toolId.contains("crosshair") || toolId.contains("hotbar");
+    }
+
+    private String formatTitle(String id) {
+        if (id.contains("totem")) return "3D Totem Creator";
+        if (id.contains("cape")) return "3D Cape Editor";
+        if (id.contains("skin")) return "3D Skin Studio";
+        if (id.contains("heart")) return "Heart Texture Editor";
+        if (id.contains("crosshair")) return "Crosshair Editor";
+        if (id.contains("hotbar")) return "Hotbar GUI Editor";
+        return "Pixel & Texture Studio";
     }
 
     private void loadInitialTemplate() {
         Bitmap bmp;
-        switch (mode) {
-            case "skin":
-            case "skin_3d":
-                bmp = createDefaultSkin();
-                break;
-            case "totem":
-                bmp = skinToTotem(createDefaultSkin());
-                break;
-            case "cape":
-                bmp = createDefaultCape();
-                break;
-            case "crosshair":
-                bmp = createDefaultCrosshair();
-                break;
-            case "heart":
-                bmp = createDefaultHeart();
-                break;
-            case "hotbar":
-                bmp = createDefaultHotbar();
-                break;
-            case "sky":
-                bmp = createDefaultSky();
-                break;
-            case "server_icon":
-                bmp = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
-                new Canvas(bmp).drawColor(0xFF0B1120);
-                break;
-            default:
-                bmp = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
-                break;
+        canvasView.setGuideRect(null);
+        if (isTotemTool()) {
+            bmp = createDefaultTotemBitmap();
+            default3DMode = NLPreview3DView.MODE_TOTEM_3D;
+        } else if (isCapeTool()) {
+            bmp = createDefaultCapeBitmap();
+            canvasView.setGuideRect(new Rect(1, 1, 22, 17));
+            default3DMode = NLPreview3DView.MODE_CAPE_3D;
+        } else if (isSkinTool()) {
+            bmp = createDefaultSkinBitmap();
+            default3DMode = NLPreview3DView.MODE_SKIN_3D;
+        } else if (toolId.contains("heart")) {
+            bmp = createDefaultHeartBitmap();
+            default3DMode = NLPreview3DView.MODE_HUD_2D;
+        } else if (toolId.contains("crosshair")) {
+            bmp = createDefaultCrosshairBitmap();
+            default3DMode = NLPreview3DView.MODE_2D;
+        } else {
+            bmp = createDefaultBlockBitmap();
+            default3DMode = NLPreview3DView.MODE_BLOCK_3D;
         }
         canvasView.setBitmap(bmp);
+        preview3DView.setSourceBitmap(bmp);
+        setPreviewMode(default3DMode);
     }
 
-    private Bitmap createDefaultSkin() {
-        Bitmap b = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(b);
-        Paint p = new Paint();
-        p.setColor(0xFFFCD5B5); c.drawRect(8, 8, 16, 16, p); // Head front
-        p.setColor(0xFF1E293B); c.drawRect(8, 8, 16, 10, p); // Hair
-        p.setColor(0xFF06B6D4); c.drawRect(9, 12, 11, 13, p); c.drawRect(13, 12, 15, 13, p); // Eyes
-        p.setColor(0xFF06B6D4); c.drawRect(20, 20, 28, 32, p); // Cyan hoodie torso
-        p.setColor(0xFF0F172A); c.drawRect(4, 20, 8, 32, p); // Right leg
-        p.setColor(0xFF0F172A); c.drawRect(20, 52, 24, 64, p); // Left leg
-        p.setColor(0xFF0284C7); c.drawRect(44, 20, 48, 32, p); // Right arm
-        p.setColor(0xFF0284C7); c.drawRect(36, 52, 40, 64, p); // Left arm
+    private Bitmap createDefaultTotemBitmap() {
+        Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
+        int g1 = 0xFFFACC15, g2 = 0xFFEAB308, g3 = 0xFFCA8A04, eye = 0xFF06B6D4, hi = 0xFFFEF08A;
+        // Head
+        for (int y = 2; y <= 6; y++) for (int x = 5; x <= 10; x++) b.setPixel(x, y, g1);
+        for (int x = 5; x <= 10; x++) b.setPixel(x, 2, hi);
+        b.setPixel(6, 4, eye); b.setPixel(9, 4, eye);
+        b.setPixel(7, 5, g3); b.setPixel(8, 5, g3);
+        // Wings/Arms
+        for (int y = 7; y <= 9; y++) for (int x = 2; x <= 13; x++) b.setPixel(x, y, (x < 5 || x > 10) ? g2 : g1);
+        // Torso
+        for (int y = 10; y <= 12; y++) for (int x = 5; x <= 10; x++) b.setPixel(x, y, g2);
+        b.setPixel(7, 10, eye); b.setPixel(8, 10, eye);
+        // Base
+        for (int y = 13; y <= 14; y++) for (int x = 6; x <= 9; x++) b.setPixel(x, y, g3);
         return b;
     }
 
-    private Bitmap skinToTotem(Bitmap skin) {
-        Bitmap out = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
-        int s = Math.max(1, skin.getWidth() / 64);
-        // Copy Head (8..16, 8..16) -> (4..12, 1..8)
-        for (int y = 0; y < 7; y++) {
-            for (int x = 0; x < 8; x++) {
-                int c = skin.getPixel((8 + x) * s, (8 + y) * s);
-                int hat = skin.getPixel((40 + x) * s, (8 + y) * s);
-                if (Color.alpha(hat) > 128) c = hat;
-                out.setPixel(4 + x, 1 + y, c);
-            }
-        }
-        // Copy Torso (20..28, 20..32) -> (5..11, 8..13)
-        for (int y = 0; y < 5; y++) {
-            for (int x = 0; x < 6; x++) {
-                out.setPixel(5 + x, 8 + y, skin.getPixel((21 + x) * s, (20 + y * 2) * s));
-            }
-        }
-        // Arms out (totem pose)
-        for (int y = 0; y < 3; y++) {
-            for (int x = 0; x < 3; x++) {
-                out.setPixel(2 + x, 8 + y, skin.getPixel((44 + x) * s, (20 + y * 2) * s));
-                out.setPixel(11 + x, 8 + y, skin.getPixel((44 + x) * s, (20 + y * 2) * s));
-            }
-        }
-        // Feet
-        for (int x = 0; x < 2; x++) {
-            out.setPixel(5 + x, 13, skin.getPixel((4 + x) * s, 28 * s));
-            out.setPixel(9 + x, 13, skin.getPixel((4 + x) * s, 28 * s));
-        }
-        return out;
-    }
-
-    private Bitmap createDefaultCape() {
+    private Bitmap createDefaultCapeBitmap() {
         Bitmap b = Bitmap.createBitmap(64, 32, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(b);
-        Paint p = new Paint();
-        p.setColor(0xFF0F172A); c.drawRect(0, 0, 22, 17, p);
-        p.setColor(0xFF06B6D4); c.drawRect(3, 3, 9, 14, p);
-        p.setColor(0xFF8B5CF6); c.drawRect(5, 5, 7, 12, p);
-        return b;
-    }
-
-    private Bitmap createDefaultCrosshair() {
-        Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
-        for (int i = 4; i <= 11; i++) {
-            b.setPixel(i, 7, CYAN);
-            b.setPixel(7, i, CYAN);
-        }
-        b.setPixel(7, 7, Color.WHITE);
-        return b;
-    }
-
-    private Bitmap createDefaultHeart() {
-        Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
-        int[] rows = {0b01100110, 0b11111111, 0b11111111, 0b11111111, 0b01111110, 0b00111100, 0b00011000};
-        for (int y = 0; y < rows.length; y++) {
-            for (int x = 0; x < 8; x++) {
-                if (((rows[y] >> (7 - x)) & 1) == 1) {
-                    b.setPixel(4 + x, 4 + y, 0xFFEF4444);
-                }
+        // Front (1..10, 1..16) and Back (12..21, 1..16)
+        for (int y = 1; y <= 16; y++) {
+            for (int x = 1; x <= 10; x++) {
+                boolean border = (x == 1 || x == 10 || y == 1 || y == 16);
+                b.setPixel(x, y, border ? 0xFF06B6D4 : 0xFF0F172A);
+            }
+            for (int x = 12; x <= 21; x++) {
+                b.setPixel(x, y, 0xFF1E293B);
             }
         }
+        // Cyan diamond emblem in center of cape front
+        int[] xs = {5, 6, 4, 5, 6, 7, 5, 6};
+        int[] ys = {6, 6, 7, 7, 7, 7, 8, 8};
+        for (int i = 0; i < xs.length; i++) b.setPixel(xs[i], ys[i], 0xFF22D3EE);
         return b;
     }
 
-    private Bitmap createDefaultHotbar() {
-        Bitmap b = Bitmap.createBitmap(182, 22, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(b);
-        Paint p = new Paint();
-        p.setColor(0xCC0F172A); c.drawRect(0, 0, 182, 22, p);
-        p.setStyle(Paint.Style.STROKE);
-        p.setColor(CYAN);
-        for (int i = 0; i < 9; i++) {
-            c.drawRect(i * 20 + 1, 1, i * 20 + 21, 21, p);
-        }
-        return b;
-    }
-
-    private Bitmap createDefaultSky() {
+    private Bitmap createDefaultSkinBitmap() {
         Bitmap b = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888);
-        for (int y = 0; y < 64; y++) {
-            int r = (int) (5 + y * 0.1f);
-            int g = (int) (12 + y * 1.4f);
-            int bl = (int) (35 + y * 2.5f);
-            int c = Color.rgb(Math.min(255, r), Math.min(255, g), Math.min(255, bl));
-            for (int x = 0; x < 64; x++) b.setPixel(x, y, c);
-        }
-        b.setPixel(12, 10, Color.WHITE); b.setPixel(45, 16, Color.WHITE); b.setPixel(28, 22, Color.WHITE);
+        Canvas c = new Canvas(b);
+        Paint p = new Paint();
+        p.setColor(0xFFF1C27D); c.drawRect(8, 8, 16, 16, p); // Head front
+        p.setColor(0xFF1E293B); c.drawRect(8, 0, 16, 8, p); c.drawRect(24, 8, 32, 16, p); c.drawRect(0, 8, 8, 16, p); c.drawRect(16, 8, 24, 16, p);
+        p.setColor(0xFF06B6D4); c.drawRect(9, 11, 11, 12, p); c.drawRect(13, 11, 15, 12, p); // Eyes
+        p.setColor(0xFF06B6D4); c.drawRect(16, 20, 40, 32, p); // Body
+        p.setColor(0xFF0F172A); c.drawRect(40, 20, 56, 32, p); c.drawRect(32, 52, 48, 64, p); // Arms
+        p.setColor(0xFF1D4ED8); c.drawRect(0, 20, 16, 32, p); c.drawRect(16, 52, 32, 64, p); // Legs
         return b;
     }
 
-    private Bitmap removeEdgeBackground(Bitmap src) {
-        Bitmap out = src.copy(Bitmap.Config.ARGB_8888, true);
-        int bg = out.getPixel(0, 0);
-        for (int y = 0; y < out.getHeight(); y++) {
-            for (int x = 0; x < out.getWidth(); x++) {
-                int p = out.getPixel(x, y);
-                int diff = Math.abs(Color.red(p) - Color.red(bg))
-                        + Math.abs(Color.green(p) - Color.green(bg))
-                        + Math.abs(Color.blue(p) - Color.blue(bg));
-                if (diff < 45) out.setPixel(x, y, Color.TRANSPARENT);
+    private Bitmap createDefaultHeartBitmap() {
+        Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
+        String[] rows = {
+                "................",
+                "................",
+                "....XXX..XXX....",
+                "...XXXXX.XXXX...",
+                "..XXXXXXXXXXXX..",
+                "..XXXXXXXXXXXX..",
+                "..XXXXXXXXXXXX..",
+                "...XXXXXXXXXX...",
+                "....XXXXXXXX....",
+                ".....XXXXXX.....",
+                "......XXXX......",
+                ".......XX.......",
+                "................",
+                "................",
+                "................",
+                "................"
+        };
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                if (rows[y].charAt(x) == 'X') b.setPixel(x, y, 0xFFEF4444);
             }
         }
-        return out;
+        b.setPixel(4, 4, 0xFFFFFFFF);
+        b.setPixel(5, 4, 0xFFFFFFFF);
+        return b;
     }
 
-    private void scaleCanvas(int size) {
-        canvasView.pushUndoState(canvasView.snapshot());
-        canvasView.setBitmap(Bitmap.createScaledBitmap(canvasView.getBitmap(), size, size, false));
+    private Bitmap createDefaultCrosshairBitmap() {
+        Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
+        for (int i = 3; i <= 12; i++) {
+            b.setPixel(7, i, 0xFF06B6D4);
+            b.setPixel(i, 7, 0xFF06B6D4);
+        }
+        b.setPixel(7, 7, 0xFFFFFFFF);
+        return b;
     }
 
-    private void tintCanvas(int tint) {
-        canvasView.pushUndoState(canvasView.snapshot());
-        Bitmap b = canvasView.getBitmap().copy(Bitmap.Config.ARGB_8888, true);
-        for (int y = 0; y < b.getHeight(); y++) {
-            for (int x = 0; x < b.getWidth(); x++) {
-                int p = b.getPixel(x, y);
-                if (Color.alpha(p) > 0) {
-                    int r = (Color.red(p) + Color.red(tint)) / 2;
-                    int g = (Color.green(p) + Color.green(tint)) / 2;
-                    int bl = (Color.blue(p) + Color.blue(tint)) / 2;
-                    b.setPixel(x, y, Color.argb(Color.alpha(p), r, g, bl));
-                }
+    private Bitmap createDefaultBlockBitmap() {
+        Bitmap b = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                boolean edge = (x == 0 || y == 0 || x == 15 || y == 15);
+                b.setPixel(x, y, edge ? 0xFF06B6D4 : ((x + y) % 2 == 0 ? 0xFF1E293B : 0xFF0F172A));
             }
         }
-        canvasView.setBitmap(b);
+        return b;
     }
 
-    private void updatePreview(Bitmap bmp) {
-        if (bmp == null || previewImage == null) return;
-        if (mode.equals("skin") || mode.equals("skin_3d")) {
-            previewImage.setImageBitmap(renderAssembledSkin(bmp));
-            boolean valid = (bmp.getWidth() == 64 && (bmp.getHeight() == 64 || bmp.getHeight() == 32))
-                    || (bmp.getWidth() == 128 && bmp.getHeight() == 128);
-            infoText.setText(bmp.getWidth() + "x" + bmp.getHeight() + " px\nModel: "
-                    + (slimModel ? "Slim (Alex)" : "Classic (Steve)")
-                    + "\nFormat: " + (valid ? "Valid Bedrock PNG" : "Non-standard size"));
-        } else {
-            Bitmap crisp = Bitmap.createScaledBitmap(bmp, 160,
-                    Math.max(24, Math.round(160f * bmp.getHeight() / Math.max(1, bmp.getWidth()))), false);
-            previewImage.setImageBitmap(crisp);
-            infoText.setText(bmp.getWidth() + " x " + bmp.getHeight() + " px\nReady for Bedrock Export");
+    private void pickImage(int reqCode) {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("image/*");
+        startActivityForResult(i, reqCode);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) return;
+        try (InputStream is = getContentResolver().openInputStream(data.getData())) {
+            Bitmap loaded = BitmapFactory.decodeStream(is);
+            if (loaded == null) return;
+            if (requestCode == REQ_SKIN_TO_TOTEM) {
+                Bitmap totem = convertSkinToTotem(loaded);
+                canvasView.setBitmap(totem);
+                preview3DView.setSourceBitmap(totem);
+                setPreviewMode(NLPreview3DView.MODE_TOTEM_3D);
+                Toast.makeText(this, "Skin converted to 3D Totem!", Toast.LENGTH_SHORT).show();
+            } else if (requestCode == REQ_IMPORT_PNG) {
+                int tw = canvasView.getBitmap() != null ? canvasView.getBitmap().getWidth() : 16;
+                int th = canvasView.getBitmap() != null ? canvasView.getBitmap().getHeight() : 16;
+                Bitmap scaled = Bitmap.createScaledBitmap(loaded, tw, th, false);
+                canvasView.setBitmap(scaled);
+                preview3DView.setSourceBitmap(scaled);
+                Toast.makeText(this, "PNG Imported!", Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Import error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
-    private Bitmap renderAssembledSkin(Bitmap skin) {
-        Bitmap out = Bitmap.createBitmap(128, 192, Bitmap.Config.ARGB_8888);
+    private Bitmap convertSkinToTotem(Bitmap skin) {
+        Bitmap s = Bitmap.createScaledBitmap(skin, 64, 64, false);
+        Bitmap out = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         Paint p = new Paint();
         p.setFilterBitmap(false);
-        int s = Math.max(1, skin.getWidth() / 64);
-        int armW = slimModel ? 3 : 4;
-        if (!showBackPreview) {
-            c.drawBitmap(skin, new Rect(8*s, 8*s, 16*s, 16*s), new Rect(44, 10, 84, 50), p);
-            c.drawBitmap(skin, new Rect(20*s, 20*s, 28*s, 32*s), new Rect(44, 50, 84, 110), p);
-            c.drawBitmap(skin, new Rect(44*s, 20*s, (44+armW)*s, 32*s), new Rect(24, 50, 44, 110), p);
-            c.drawBitmap(skin, new Rect(36*s, 52*s, (36+armW)*s, 64*s), new Rect(84, 50, 104, 110), p);
-            c.drawBitmap(skin, new Rect(4*s, 20*s, 8*s, 32*s), new Rect(44, 110, 64, 170), p);
-            c.drawBitmap(skin, new Rect(20*s, 52*s, 24*s, 64*s), new Rect(64, 110, 84, 170), p);
-        } else {
-            c.drawBitmap(skin, new Rect(24*s, 8*s, 32*s, 16*s), new Rect(44, 10, 84, 50), p);
-            c.drawBitmap(skin, new Rect(32*s, 20*s, 40*s, 32*s), new Rect(44, 50, 84, 110), p);
-            c.drawBitmap(skin, new Rect(52*s, 20*s, (52+armW)*s, 32*s), new Rect(24, 50, 44, 110), p);
-            c.drawBitmap(skin, new Rect(44*s, 52*s, (44+armW)*s, 64*s), new Rect(84, 50, 104, 110), p);
-            c.drawBitmap(skin, new Rect(12*s, 20*s, 16*s, 32*s), new Rect(44, 110, 64, 170), p);
-            c.drawBitmap(skin, new Rect(28*s, 52*s, 32*s, 64*s), new Rect(64, 110, 84, 170), p);
-        }
+        // Head (8,8,8x8) -> (4,1,8x8)
+        c.drawBitmap(s, new Rect(8, 8, 16, 16), new Rect(4, 1, 12, 9), p);
+        // Body (20,20,8x12) -> (5,9,6x4)
+        c.drawBitmap(s, new Rect(20, 20, 28, 32), new Rect(5, 9, 11, 13), p);
+        // Arms -> (2,9,3x3) and (11,9,3x3)
+        c.drawBitmap(s, new Rect(44, 20, 48, 32), new Rect(2, 9, 5, 12), p);
+        c.drawBitmap(s, new Rect(36, 52, 40, 64), new Rect(11, 9, 14, 12), p);
+        // Legs -> (5,13,3x2) and (8,13,3x2)
+        c.drawBitmap(s, new Rect(4, 20, 8, 32), new Rect(5, 13, 8, 15), p);
+        c.drawBitmap(s, new Rect(20, 52, 24, 64), new Rect(8, 13, 11, 15), p);
         return out;
     }
 
-    @SuppressWarnings("deprecation")
-    private void openImagePicker() {
-        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        i.addCategory(Intent.CATEGORY_OPENABLE);
-        i.setType("image/png");
-        startActivityForResult(i, REQ_IMPORT_PNG);
-    }
-
-    @SuppressWarnings("deprecation")
-    @Override
-    protected void onActivityResult(int req, int res, Intent data) {
-        super.onActivityResult(req, res, data);
-        if (req == REQ_IMPORT_PNG && res == RESULT_OK && data != null && data.getData() != null) {
-            try (InputStream is = getContentResolver().openInputStream(data.getData())) {
-                Bitmap bmp = BitmapFactory.decodeStream(is);
-                if (bmp == null) {
-                    Toast.makeText(this, "Could not decode PNG image.", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                if (mode.equals("totem") && bmp.getWidth() >= 64 && bmp.getHeight() >= 64) {
-                    bmp = skinToTotem(bmp);
-                    Toast.makeText(this, "Skin converted to Bedrock Totem!", Toast.LENGTH_SHORT).show();
-                }
-                canvasView.setBitmap(bmp);
-            } catch (Exception e) {
-                Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-            }
+    private File getExportDir() {
+        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "NL_Launcher_Exports");
+        if (!dir.exists() && !dir.mkdirs()) {
+            dir = new File(getExternalFilesDir(null), "NL_Launcher_Exports");
+            dir.mkdirs();
         }
+        return dir;
     }
 
     private void exportPng() {
+        Bitmap bmp = canvasView.getBitmap();
+        if (bmp == null) return;
         try {
-            File dir = NLToolsStorage.getExportDir(this, "Images");
-            File out = NLToolsStorage.uniqueFile(dir, "nl_" + mode, ".png");
+            File out = new File(getExportDir(), "nl_" + toolId + "_" + System.currentTimeMillis() + ".png");
             try (FileOutputStream fos = new FileOutputStream(out)) {
-                canvasView.getBitmap().compress(Bitmap.CompressFormat.PNG, 100, fos);
+                bmp.compress(Bitmap.CompressFormat.PNG, 100, fos);
             }
-            NLToolsStorage.recordExport(this, out.getAbsolutePath(), out.getName(), toolTitle);
-            Toast.makeText(this, "Exported PNG: " + out.getName(), Toast.LENGTH_LONG).show();
-            NLToolsStorage.shareFile(this, out, "image/png");
+            Toast.makeText(this, "Saved PNG: " + out.getName(), Toast.LENGTH_LONG).show();
         } catch (Exception e) {
-            Toast.makeText(this, "PNG export failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Export failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
     private void exportMcpack() {
+        Bitmap bmp = canvasView.getBitmap();
+        if (bmp == null) return;
         try {
-            File out;
-            Bitmap bmp = canvasView.getBitmap();
-            if (mode.equals("skin") || mode.equals("skin_3d")) {
-                out = NLPackBuilder.exportSkinMcpack(this, "NL_Custom_Skin", "NL_Skin", slimModel, bmp, toolTitle);
-            } else {
-                String entry = "textures/blocks/custom.png";
-                if (mode.equals("totem")) entry = "textures/items/totem.png";
-                else if (mode.equals("crosshair") || mode.equals("heart") || mode.equals("hotbar")) entry = "textures/gui/icons.png";
-                else if (mode.equals("cape")) entry = "textures/entity/cape.png";
-                else if (mode.equals("sky")) entry = "textures/environment/overworld_cubemap/cubemap_0.png";
-                else if (mode.equals("painting")) entry = "textures/painting/kz.png";
-                out = NLPackBuilder.exportSingleResourceMcpack(
-                        this, "Packs", "NL_" + mode + "_Pack",
-                        "Created in NL Tools Studio by NotLexi", entry, bmp, bmp, toolTitle);
+            String packName = "NL_" + toolId + "_" + System.currentTimeMillis();
+            File out = new File(getExportDir(), packName + ".mcpack");
+            ByteArrayOutputStream pngBytes = new ByteArrayOutputStream();
+            bmp.compress(Bitmap.CompressFormat.PNG, 100, pngBytes);
+
+            String manifest = "{\n"
+                    + "  \"format_version\": 2,\n"
+                    + "  \"header\": {\n"
+                    + "    \"name\": \"" + toolTitle + " (NL Launcher)\",\n"
+                    + "    \"description\": \"Created with NL Tools Studio\",\n"
+                    + "    \"uuid\": \"" + UUID.randomUUID() + "\",\n"
+                    + "    \"version\": [1, 0, 0],\n"
+                    + "    \"min_engine_version\": [1, 20, 0]\n"
+                    + "  },\n"
+                    + "  \"modules\": [{\n"
+                    + "    \"type\": \"resources\",\n"
+                    + "    \"uuid\": \"" + UUID.randomUUID() + "\",\n"
+                    + "    \"version\": [1, 0, 0]\n"
+                    + "  }]\n"
+                    + "}";
+
+            String texPath = "textures/items/totem.png";
+            if (isCapeTool()) texPath = "textures/entity/cape.png";
+            else if (isSkinTool()) texPath = "textures/entity/steve.png";
+            else if (toolId.contains("heart")) texPath = "textures/ui/heart.png";
+            else if (toolId.contains("crosshair")) texPath = "textures/ui/cross_hair.png";
+
+            try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(out))) {
+                zos.putNextEntry(new ZipEntry("manifest.json"));
+                zos.write(manifest.getBytes(StandardCharsets.UTF_8));
+                zos.closeEntry();
+
+                zos.putNextEntry(new ZipEntry("pack_icon.png"));
+                zos.write(pngBytes.toByteArray());
+                zos.closeEntry();
+
+                zos.putNextEntry(new ZipEntry(texPath));
+                zos.write(pngBytes.toByteArray());
+                zos.closeEntry();
             }
-            Toast.makeText(this, "Exported .mcpack: " + out.getName(), Toast.LENGTH_LONG).show();
-            NLToolsStorage.shareFile(this, out, "application/octet-stream");
+            Toast.makeText(this, "Saved .mcpack: " + out.getName(), Toast.LENGTH_LONG).show();
         } catch (Exception e) {
-            Toast.makeText(this, ".mcpack export failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "MCPACK failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private void updateSwatch(int c) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(c);
-        d.setCornerRadius(dp(8));
-        d.setStroke(dp(1), Color.WHITE);
-        colorSwatch.setBackground(d);
-    }
-
-    private MaterialButton topAction(String text, int bg, int fg, View.OnClickListener l) {
-        MaterialButton b = new MaterialButton(this);
-        b.setText(text);
-        b.setAllCaps(false);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
-        b.setTextColor(fg);
-        b.setBackgroundTintList(ColorStateList.valueOf(bg));
-        b.setCornerRadius(dp(8));
-        b.setPadding(dp(8), 0, dp(8), 0);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(34));
-        lp.leftMargin = dp(6);
-        b.setLayoutParams(lp);
-        b.setOnClickListener(l);
-        return b;
-    }
-
-    private MaterialButton toolBtn(String text, View.OnClickListener l) {
-        MaterialButton b = new MaterialButton(this);
-        b.setText(text);
-        b.setAllCaps(false);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        b.setTextColor(Color.WHITE);
-        b.setBackgroundTintList(ColorStateList.valueOf(0xFF1E293B));
-        b.setCornerRadius(dp(8));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(34));
-        lp.bottomMargin = dp(4);
-        b.setLayoutParams(lp);
-        b.setOnClickListener(l);
-        return b;
-    }
-
-    private int dp(int v) {
-        return Math.round(v * getResources().getDisplayMetrics().density);
     }
 }

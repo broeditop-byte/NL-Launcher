@@ -8,7 +8,7 @@
      Do not change placeholders or resource attributes. -->
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">เปิดเกม</string>
     <string name="beta_badge">เบต้า</string>
@@ -539,7 +539,7 @@
     <string name="ms_device_code_login_desc">เปิดเซสชันเบราว์เซอร์ส่วนตัวโดยกรอกรหัสอุปกรณ์ไว้แล้ว</string>
     <string name="ms_webview_login">เปิดการเข้าสู่ระบบในแอป</string>
     <string name="ms_webview_option_title">WebView ในตัว</string>
-    <string name="ms_webview_login_desc">ลงชื่อเข้าใช้โดยไม่ออกจาก LeviLauncher ใช้เมื่อวิธีผ่านเบราว์เซอร์ไม่พร้อมใช้งาน</string>
+    <string name="ms_webview_login_desc">ลงชื่อเข้าใช้โดยไม่ออกจาก NL Launcher ใช้เมื่อวิธีผ่านเบราว์เซอร์ไม่พร้อมใช้งาน</string>
     <string name="ms_device_code_title">ลงชื่อเข้าใช้ด้วยรหัสอุปกรณ์</string>
     <string name="ms_device_code_instructions">เปิดหน้าลงชื่อเข้าใช้อุปกรณ์ของ Microsoft ป้อนรหัสนี้แล้วอนุมัติการเข้าถึง LeviLauncher จะดำเนินการจนเสร็จโดยอัตโนมัติ</string>
     <string name="ms_device_code_label">รหัสอุปกรณ์ Microsoft</string>
@@ -568,7 +568,7 @@
     <string name="ms_active_badge">ใช้งานอยู่</string>
     <string name="ms_account_subtitle_format">ID ผู้ใช้: %1$s • อัปเดต: %2$s</string>
     <string name="xbox_avatar">รูปโปรไฟล์ Xbox</string>
-    <string name="launcher_managed_mc_login">ลงชื่อเข้าใช้ Minecraft ด้วย LeviLauncher</string>
+    <string name="launcher_managed_mc_login">ลงชื่อเข้าใช้ Minecraft ด้วย NL Launcher</string>
     <string name="dialog_title_login_required">ต้องลงชื่อเข้าใช้</string>
     <string name="dialog_message_login_required">เปิดการเข้าสู่ระบบผ่านตัวเปิดเกม แต่ยังไม่ได้ลงชื่อเข้าใช้บัญชี ไปที่บัญชีเพื่อลงชื่อเข้าใช้</string>
     <string name="go_to_accounts">บัญชี</string>
@@ -727,7 +727,7 @@
     <string name="mod_menu_keybind_desc">กดเพื่อเปลี่ยนปุ่มลัด</string>
     <string name="mod_menu_keybind_reset">รีเซ็ตเป็น M</string>
     <string name="mod_menu_keybind_unbound">ไม่ได้กำหนดปุ่ม</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">การตั้งค่าจะมาเร็ว ๆ นี้</string>
     <string name="mod_menu_notifications">การแจ้งเตือน</string>
@@ -748,19 +748,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">ขนาดปุ่มลอย (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">ความทึบของโอเวอร์เลย์ (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">แสดงทุกที่</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">ความไวเคอร์เซอร์ (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">ระดับซูม (%)</string>
+    <string name="mod_config_overlay_opacity_percent">ความทึบของโอเวอร์เลย์ (%)</string>
+    <string name="mod_config_overlay_show_everywhere">แสดงทุกที่</string>
+    <string name="mod_config_cursor_sensitivity_percent">ความไวเคอร์เซอร์ (%)</string>
+    <string name="mod_config_zoom_level_percent">ระดับซูม (%)</string>
     <string name="mod_config_auto_sprint_keybind">ปุ่มลัดวิ่งอัตโนมัติ</string>
     <string name="mod_config_zoom_keybind">ปุ่มลัดซูม</string>
     <string name="mod_config_zoom_transition">ระยะเวลาเปลี่ยนผ่าน (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">ตัวคูณความไว (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">ความเร็วแนวนอน (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">ความเร็วแนวตั้ง (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">ตัวคูณความไว (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">ความเร็วแนวนอน (%)</string>
+    <string name="mod_config_gyro_vertical_speed">ความเร็วแนวตั้ง (%)</string>
     <string name="mod_config_gyro_small_movement_filter">ตัวกรองการเคลื่อนไหวเล็กน้อย (0 = ปิด)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">ความไวแนวนอน (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">ความไวแนวตั้ง (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">ความไวแนวนอน (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">ความไวแนวตั้ง (%)</string>
     <string name="mod_config_gyro_invert_x">กลับแกนแนวนอน</string>
     <string name="mod_config_gyro_invert_y">กลับแกนแนวตั้ง</string>
     <string name="mod_config_gyro_deadzone">เขตไม่ตอบสนอง</string>
@@ -770,7 +770,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">ลากเพื่อย้ายแผง</string>
     <string name="hud_editor_drag_description">ตัวแก้ไข HUD ลากพื้นที่นี้เพื่อย้ายแผง</string>
 
@@ -875,7 +875,7 @@
     <string name="about_authors_title">👥 ผู้สร้างและผู้ดูแล</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">ผู้สร้าง</string>
-    <string name="about_author_role">ผู้สร้าง LeviLauncher</string>
+    <string name="about_author_role">ผู้สร้าง NL Launcher</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">ซอร์สโค้ดและโอเพนซอร์ส</string>

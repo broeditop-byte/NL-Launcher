@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">起動</string>
     <string name="beta_badge">ベータ</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">デバイスコードが入力済みのプライベートブラウザーセッションを開きます。</string>
     <string name="ms_webview_login">埋め込みサインインを開く</string>
     <string name="ms_webview_option_title">埋め込み WebView</string>
-    <string name="ms_webview_login_desc">LeviLauncher を離れずにサインインします。ブラウザー方式を利用できない場合に使用してください。</string>
+    <string name="ms_webview_login_desc">NL Launcher を離れずにサインインします。ブラウザー方式を利用できない場合に使用してください。</string>
     <string name="ms_device_code_title">デバイスコードでサインイン</string>
     <string name="ms_device_code_instructions">Microsoft のデバイスサインインページを開き、このコードを入力してアクセスを承認してください。LeviLauncher が自動的に完了します。</string>
     <string name="ms_device_code_label">Microsoft デバイスコード</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">アクティブ</string>
     <string name="ms_account_subtitle_format">ユーザー ID: %1$s • 更新: %2$s</string>
     <string name="xbox_avatar">Xbox アバター</string>
-    <string name="launcher_managed_mc_login">LeviLauncher で Minecraft にサインイン</string>
+    <string name="launcher_managed_mc_login">NL Launcher で Minecraft にサインイン</string>
     <string name="dialog_title_login_required">サインインが必要です</string>
     <string name="dialog_message_login_required">ランチャー管理のログインが有効ですが、アカウントがサインインしていません。</string>
     <string name="go_to_accounts">アカウント</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">押してキーボードショートカットを変更</string>
     <string name="mod_menu_keybind_reset">M にリセット</string>
     <string name="mod_menu_keybind_unbound">未割り当て</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">設定は近日追加予定</string>
     <string name="mod_menu_notifications">通知</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">オーバーレイボタンサイズ (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">オーバーレイ透明度 (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">常に表示</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">カーソル感度 (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">ズームレベル (%)</string>
+    <string name="mod_config_overlay_opacity_percent">オーバーレイ透明度 (%)</string>
+    <string name="mod_config_overlay_show_everywhere">常に表示</string>
+    <string name="mod_config_cursor_sensitivity_percent">カーソル感度 (%)</string>
+    <string name="mod_config_zoom_level_percent">ズームレベル (%)</string>
     <string name="mod_config_auto_sprint_keybind">オートスプリントのキー割り当て</string>
     <string name="mod_config_zoom_keybind">ズームのキー割り当て</string>
     <string name="mod_config_zoom_transition">切り替え時間 (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">感度倍率 (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">水平速度 (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">垂直速度 (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">感度倍率 (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">水平速度 (%)</string>
+    <string name="mod_config_gyro_vertical_speed">垂直速度 (%)</string>
     <string name="mod_config_gyro_small_movement_filter">小さい動きのフィルター (0 = オフ)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">水平感度 (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">垂直感度 (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">水平感度 (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">垂直感度 (%)</string>
     <string name="mod_config_gyro_invert_x">水平軸を反転</string>
     <string name="mod_config_gyro_invert_y">垂直軸を反転</string>
     <string name="mod_config_gyro_deadzone">デッドゾーン</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">ドラッグしてパネルを移動</string>
     <string name="hud_editor_drag_description">HUD エディター。この領域をドラッグしてパネルを移動します。</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 開発者 &amp; メンテナー</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">開発者</string>
-    <string name="about_author_role">LeviLauncher 開発者</string>
+    <string name="about_author_role">NL Launcher 開発者</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">ソースコード &amp; オープンソース</string>

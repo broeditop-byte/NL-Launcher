@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">Open a private browser session with the device code already filled in.</string>
     <string name="ms_webview_login">Open embedded sign-in</string>
     <string name="ms_webview_option_title">Embedded WebView</string>
-    <string name="ms_webview_login_desc">Sign in without leaving LeviLauncher. Use this when the browser flow is unavailable.</string>
+    <string name="ms_webview_login_desc">Sign in without leaving NL Launcher. Use this when the browser flow is unavailable.</string>
     <string name="ms_device_code_title">Sign in with Device Code</string>
     <string name="ms_device_code_instructions">Open Microsoft’s device sign-in page, enter this code, then approve access. LeviLauncher will finish automatically.</string>
     <string name="ms_device_code_label">Microsoft device code</string>
@@ -733,7 +733,7 @@
     <string name="mod_menu_keybind_desc">Press to change the keyboard shortcut</string>
     <string name="mod_menu_keybind_reset">Reset to M</string>
     <string name="mod_menu_keybind_unbound">Unbound</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Settings coming soon</string>
     <string name="mod_menu_notifications">Notifications</string>
@@ -754,19 +754,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">Overlay Button Size (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">Overlay Opacity (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">Show Everywhere</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">Cursor Sensitivity (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">Zoom Level (%)</string>
+    <string name="mod_config_overlay_opacity_percent">Overlay Opacity (%)</string>
+    <string name="mod_config_overlay_show_everywhere">Show Everywhere</string>
+    <string name="mod_config_cursor_sensitivity_percent">Cursor Sensitivity (%)</string>
+    <string name="mod_config_zoom_level_percent">Zoom Level (%)</string>
     <string name="mod_config_auto_sprint_keybind">Auto Sprint Keybind</string>
     <string name="mod_config_zoom_keybind">Zoom Keybind</string>
     <string name="mod_config_zoom_transition">Transition Duration (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">Sensitivity Multiplier (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">Horizontal Speed (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">Vertical Speed (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">Sensitivity Multiplier (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">Horizontal Speed (%)</string>
+    <string name="mod_config_gyro_vertical_speed">Vertical Speed (%)</string>
     <string name="mod_config_gyro_small_movement_filter">Small Movement Filter (0 = Off)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">Horizontal Sensitivity (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">Vertical Sensitivity (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">Horizontal Sensitivity (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">Vertical Sensitivity (%)</string>
     <string name="mod_config_gyro_invert_x">Invert Horizontal Axis</string>
     <string name="mod_config_gyro_invert_y">Invert Vertical Axis</string>
     <string name="mod_config_gyro_deadzone">Dead Zone</string>
@@ -776,7 +776,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Drag to move panel</string>
     <string name="hud_editor_drag_description">HUD Editor. Drag this area to move the panel.</string>
 
@@ -881,7 +881,7 @@
     <string name="about_authors_title">👥 Authors &amp; Maintainers</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Author</string>
-    <string name="about_author_role">LeviLauncher Authors</string>
+    <string name="about_author_role">NL Launcher Authors</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Source Code &amp; Open Source</string>

@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">लॉन्च करें</string>
     <string name="beta_badge">बीटा</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">पहले से भरे डिवाइस कोड के साथ एक निजी ब्राउज़र सत्र खोलें।</string>
     <string name="ms_webview_login">एम्बेडेड साइन-इन खोलें</string>
     <string name="ms_webview_option_title">एम्बेडेड WebView</string>
-    <string name="ms_webview_login_desc">LeviLauncher छोड़े बिना साइन इन करें। जब ब्राउज़र प्रक्रिया उपलब्ध न हो तब इसका उपयोग करें।</string>
+    <string name="ms_webview_login_desc">NL Launcher छोड़े बिना साइन इन करें। जब ब्राउज़र प्रक्रिया उपलब्ध न हो तब इसका उपयोग करें।</string>
     <string name="ms_device_code_title">डिवाइस कोड से साइन इन करें</string>
     <string name="ms_device_code_instructions">Microsoft का डिवाइस साइन-इन पेज खोलें, यह कोड दर्ज करें और फिर एक्सेस स्वीकृत करें। LeviLauncher अपने-आप पूरा कर देगा।</string>
     <string name="ms_device_code_label">Microsoft डिवाइस कोड</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">सक्रिय</string>
     <string name="ms_account_subtitle_format">यूज़र आईडी: %1$s • अपडेट किया गया: %2$s</string>
     <string name="xbox_avatar">Xbox अवतार</string>
-    <string name="launcher_managed_mc_login">LeviLauncher के साथ Minecraft में साइन इन करें</string>
+    <string name="launcher_managed_mc_login">NL Launcher के साथ Minecraft में साइन इन करें</string>
     <string name="dialog_title_login_required">साइन-इन आवश्यक है</string>
     <string name="dialog_message_login_required">लॉन्चर-प्रबंधित लॉगिन सक्षम है, लेकिन कोई खाता साइन इन नहीं है। साइन इन करने के लिए खातों में जाएं।</string>
     <string name="go_to_accounts">खाते</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">कीबोर्ड शॉर्टकट बदलने के लिए दबाएँ</string>
     <string name="mod_menu_keybind_reset">M पर रीसेट करें</string>
     <string name="mod_menu_keybind_unbound">कोई कुंजी नहीं</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">सेटिंग्स जल्द ही आ रही हैं</string>
     <string name="mod_menu_notifications">सूचनाएं</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">ओवरले बटन आकार (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">ओवरले अपारदर्शिता (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">हर जगह दिखाएँ</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">कर्सर संवेदनशीलता (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">ज़ूम स्तर (%)</string>
+    <string name="mod_config_overlay_opacity_percent">ओवरले अपारदर्शिता (%)</string>
+    <string name="mod_config_overlay_show_everywhere">हर जगह दिखाएँ</string>
+    <string name="mod_config_cursor_sensitivity_percent">कर्सर संवेदनशीलता (%)</string>
+    <string name="mod_config_zoom_level_percent">ज़ूम स्तर (%)</string>
     <string name="mod_config_auto_sprint_keybind">ऑटो स्प्रिंट कीबाइंड</string>
     <string name="mod_config_zoom_keybind">ज़ूम कीबाइंड</string>
     <string name="mod_config_zoom_transition">ट्रांज़िशन अवधि (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">संवेदनशीलता गुणक (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">क्षैतिज गति (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">ऊर्ध्वाधर गति (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">संवेदनशीलता गुणक (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">क्षैतिज गति (%)</string>
+    <string name="mod_config_gyro_vertical_speed">ऊर्ध्वाधर गति (%)</string>
     <string name="mod_config_gyro_small_movement_filter">छोटी गति फ़िल्टर (0 = बंद)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">क्षैतिज संवेदनशीलता (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">ऊर्ध्वाधर संवेदनशीलता (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">क्षैतिज संवेदनशीलता (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">ऊर्ध्वाधर संवेदनशीलता (%)</string>
     <string name="mod_config_gyro_invert_x">क्षैतिज अक्ष उलटें</string>
     <string name="mod_config_gyro_invert_y">ऊर्ध्वाधर अक्ष उलटें</string>
     <string name="mod_config_gyro_deadzone">डेड ज़ोन</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">पैनल को ले जाने के लिए खींचें</string>
     <string name="hud_editor_drag_description">HUD एडिटर। पैनल को ले जाने के लिए इस क्षेत्र को खींचें।</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 लेखक और मेंटेनर</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">लेखक</string>
-    <string name="about_author_role">LeviLauncher के लेखक</string>
+    <string name="about_author_role">NL Launcher के लेखक</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">सोर्स कोड और ओपन सोर्स</string>

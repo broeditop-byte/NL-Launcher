@@ -8,7 +8,7 @@
      Do not change placeholders or resource attributes. -->
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">গেম চালু করুন</string>
     <string name="beta_badge">বিটা</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">ডিভাইস কোড আগে থেকে পূরণ করা প্রাইভেট ব্রাউজার সেশন খুলুন।</string>
     <string name="ms_webview_login">অ্যাপের ভেতরে সাইন ইন খুলুন</string>
     <string name="ms_webview_option_title">বিল্ট-ইন WebView</string>
-    <string name="ms_webview_login_desc">LeviLauncher না ছেড়েই সাইন ইন করুন। ব্রাউজার পদ্ধতি অনুপলভ্য হলে এটি ব্যবহার করুন।</string>
+    <string name="ms_webview_login_desc">NL Launcher না ছেড়েই সাইন ইন করুন। ব্রাউজার পদ্ধতি অনুপলভ্য হলে এটি ব্যবহার করুন।</string>
     <string name="ms_device_code_title">ডিভাইস কোড দিয়ে সাইন ইন</string>
     <string name="ms_device_code_instructions">Microsoft-এর ডিভাইস সাইন ইন পেজ খুলে এই কোড লিখুন, তারপর অ্যাক্সেস অনুমোদন করুন। LeviLauncher স্বয়ংক্রিয়ভাবে শেষ করবে।</string>
     <string name="ms_device_code_label">Microsoft ডিভাইস কোড</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">সক্রিয়</string>
     <string name="ms_account_subtitle_format">ব্যবহারকারী ID: %1$s • আপডেট: %2$s</string>
     <string name="xbox_avatar">Xbox অ্যাভাটার</string>
-    <string name="launcher_managed_mc_login">LeviLauncher দিয়ে Minecraft-এ সাইন ইন</string>
+    <string name="launcher_managed_mc_login">NL Launcher দিয়ে Minecraft-এ সাইন ইন</string>
     <string name="dialog_title_login_required">সাইন ইন প্রয়োজন</string>
     <string name="dialog_message_login_required">লঞ্চার-পরিচালিত লগইন চালু, কিন্তু কোনো অ্যাকাউন্ট সাইন ইন নেই। সাইন ইন করতে অ্যাকাউন্টে যান।</string>
     <string name="go_to_accounts">অ্যাকাউন্টসমূহ</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">কীবোর্ড শর্টকাট বদলাতে চাপুন</string>
     <string name="mod_menu_keybind_reset">M-এ রিসেট করুন</string>
     <string name="mod_menu_keybind_unbound">কী নির্ধারণ করা নেই</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">সেটিংস শিগগিরই আসছে</string>
     <string name="mod_menu_notifications">বিজ্ঞপ্তি</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">ওভারলে বোতামের আকার (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">ওভারলে অস্বচ্ছতা (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">সবখানে দেখান</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">কার্সরের সংবেদনশীলতা (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">জুমের মাত্রা (%)</string>
+    <string name="mod_config_overlay_opacity_percent">ওভারলে অস্বচ্ছতা (%)</string>
+    <string name="mod_config_overlay_show_everywhere">সবখানে দেখান</string>
+    <string name="mod_config_cursor_sensitivity_percent">কার্সরের সংবেদনশীলতা (%)</string>
+    <string name="mod_config_zoom_level_percent">জুমের মাত্রা (%)</string>
     <string name="mod_config_auto_sprint_keybind">অটো স্প্রিন্ট কী-বাইন্ড</string>
     <string name="mod_config_zoom_keybind">জুম কী-বাইন্ড</string>
     <string name="mod_config_zoom_transition">পরিবর্তনের সময়কাল (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">সংবেদনশীলতার গুণক (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">অনুভূমিক গতি (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">উল্লম্ব গতি (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">সংবেদনশীলতার গুণক (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">অনুভূমিক গতি (%)</string>
+    <string name="mod_config_gyro_vertical_speed">উল্লম্ব গতি (%)</string>
     <string name="mod_config_gyro_small_movement_filter">ছোট নড়াচড়ার ফিল্টার (0 = বন্ধ)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">অনুভূমিক সংবেদনশীলতা (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">উল্লম্ব সংবেদনশীলতা (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">অনুভূমিক সংবেদনশীলতা (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">উল্লম্ব সংবেদনশীলতা (%)</string>
     <string name="mod_config_gyro_invert_x">অনুভূমিক অক্ষ উল্টান</string>
     <string name="mod_config_gyro_invert_y">উল্লম্ব অক্ষ উল্টান</string>
     <string name="mod_config_gyro_deadzone">ডেড জোন</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">প্যানেল সরাতে টানুন</string>
     <string name="hud_editor_drag_description">HUD এডিটর। প্যানেল সরাতে এই অংশ টানুন।</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 নির্মাতা ও রক্ষণাবেক্ষণকারী</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">নির্মাতা</string>
-    <string name="about_author_role">LeviLauncher নির্মাতা</string>
+    <string name="about_author_role">NL Launcher নির্মাতা</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">সোর্স কোড ও ওপেন সোর্স</string>

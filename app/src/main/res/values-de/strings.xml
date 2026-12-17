@@ -88,7 +88,7 @@
     <string name="mw_count_enabled">%1$d aktiviert</string>
     <string name="mw_module_config_hint">Tippe auf ein Modul, um es zu konfigurieren</string>
     <string name="mw_menu_size_hint">Titel ziehen zum Verschieben · Ecke zum Skalieren</string>
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">Starten</string>
     <string name="beta_badge">Beta</string>
@@ -527,7 +527,7 @@
     <string name="ms_device_code_login_desc">Öffne eine private Browsersitzung, in der der Gerätecode bereits eingetragen ist.</string>
     <string name="ms_webview_login">Eingebettete Anmeldung öffnen</string>
     <string name="ms_webview_option_title">Eingebettete WebView</string>
-    <string name="ms_webview_login_desc">Melde dich an, ohne LeviLauncher zu verlassen. Nutze dies, wenn der Browser-Ablauf nicht verfügbar ist.</string>
+    <string name="ms_webview_login_desc">Melde dich an, ohne NL Launcher zu verlassen. Nutze dies, wenn der Browser-Ablauf nicht verfügbar ist.</string>
     <string name="ms_device_code_title">Mit Gerätecode anmelden</string>
     <string name="ms_device_code_instructions">Öffne die Geräteanmeldeseite von Microsoft, gib diesen Code ein und bestätige dann den Zugriff. LeviLauncher schließt den Vorgang automatisch ab.</string>
     <string name="ms_device_code_label">Microsoft-Gerätecode</string>
@@ -555,7 +555,7 @@
     <string name="ms_active_badge">Aktiv</string>
     <string name="ms_account_subtitle_format">Benutzer-ID: %1$s • Aktualisiert: %2$s</string>
     <string name="xbox_avatar">Xbox-Avatar</string>
-    <string name="launcher_managed_mc_login">Mit LeviLauncher bei Minecraft anmelden</string>
+    <string name="launcher_managed_mc_login">Mit NL Launcher bei Minecraft anmelden</string>
     <string name="dialog_title_login_required">Anmeldung erforderlich</string>
     <string name="dialog_message_login_required">Die Launcher-verwaltete Anmeldung ist aktiviert, aber es ist kein Konto angemeldet. Gehe zu Konten, um dich anzumelden.</string>
     <string name="go_to_accounts">Konten</string>
@@ -825,7 +825,7 @@
     <string name="about_authors_title">👥 Autoren &amp; Maintainer</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Autor</string>
-    <string name="about_author_role">LeviLauncher Autoren</string>
+    <string name="about_author_role">NL Launcher Autoren</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Quellcode &amp; Open Source</string>
@@ -1060,7 +1060,7 @@
     </string-array>
     <string name="accounts_page_title">Microsoft-Konten</string>
     <string name="accounts_count">%1$d gespeichert</string>
-    <string name="accounts_auto_sign_in">Mit LeviLauncher in Minecraft anmelden</string>
+    <string name="accounts_auto_sign_in">Mit NL Launcher in Minecraft anmelden</string>
     <string name="accounts_auto_sign_in_on">Das aktive Konto in Minecraft verwenden. Offline-Spielen bleibt möglich.</string>
     <string name="accounts_auto_sign_in_off">Konten bleiben gespeichert. Aktiviere dies, um das aktive Konto in Minecraft zu verwenden.</string>
     <string name="accounts_empty_title">Füge dein erstes Konto hinzu</string>
@@ -1072,7 +1072,7 @@
     <string name="accounts_refresh_sign_in">Anmeldung erneuern</string>
     <string name="accounts_sign_in_again">Erneut anmelden</string>
     <string name="accounts_remove">Konto entfernen</string>
-    <string name="accounts_remove_message">%1$s aus LeviLauncher entfernen? Dein Microsoft-Konto wird dadurch nicht gelöscht.</string>
+    <string name="accounts_remove_message">%1$s aus NL Launcher entfernen? Dein Microsoft-Konto wird dadurch nicht gelöscht.</string>
     <string name="accounts_switching">Konto wird gewechselt…</string>
     <string name="accounts_removing">Konto wird entfernt…</string>
     <string name="accounts_details_message">Xbox-ID: %1$s\nZuletzt aktualisiert: %2$s</string>
@@ -1081,7 +1081,7 @@
     <string name="accounts_launch_signed_out_offline">Offline: Minecraft wird ohne Online-Anmeldung gestartet. Deine gespeicherten Konten bleiben unverändert.</string>
     <string name="accounts_sign_in_subtitle">Wähle, wie du dein Microsoft-/Xbox-Profil hinzufügen möchtest.</string>
     <string name="accounts_embedded_title">Hier anmelden</string>
-    <string name="accounts_embedded_description">Die Anmeldeseite von Microsoft direkt in LeviLauncher verwenden.</string>
+    <string name="accounts_embedded_description">Die Anmeldeseite von Microsoft direkt in NL Launcher verwenden.</string>
     <string name="accounts_device_title">Mit einem Code anmelden</string>
     <string name="accounts_device_description">Nutze deinen Browser oder gib den Code auf einem anderen Gerät ein.</string>
     <string name="accounts_device_steps">Öffne die Microsoft-Seite und bestätige den Code. Du kannst die Adresse auch auf einem anderen Gerät verwenden.</string>
@@ -1801,7 +1801,7 @@
     <string name="misc_accounts_list">Konten</string>
     <string name="misc_accounts_current">Aktuelles Konto</string>
     <string name="misc_accounts_disabled_title">Kontoverwaltung ist aus</string>
-    <string name="misc_accounts_disabled_desc">Aktiviere in den Einstellungen \"Mit LeviLauncher bei Minecraft anmelden\", um Microsoft-Konten zu verwalten.</string>
+    <string name="misc_accounts_disabled_desc">Aktiviere in den Einstellungen \"Mit NL Launcher bei Minecraft anmelden\", um Microsoft-Konten zu verwalten.</string>
     <string name="misc_accounts_go_settings">Zu den Einstellungen</string>
     <string name="mods_get_mods">Mods holen</string>
     <string name="mods_subtitle">%1$s · Mods: %2$d · Aktiviert: %3$d</string>

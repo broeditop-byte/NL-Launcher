@@ -8,7 +8,7 @@
      Do not change placeholders or resource attributes. -->
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">실행</string>
     <string name="beta_badge">베타</string>
@@ -539,7 +539,7 @@
     <string name="ms_device_code_login_desc">기기 코드가 자동 입력된 비공개 브라우저 세션을 엽니다.</string>
     <string name="ms_webview_login">내장 로그인 열기</string>
     <string name="ms_webview_option_title">내장 WebView</string>
-    <string name="ms_webview_login_desc">LeviLauncher를 나가지 않고 로그인합니다. 브라우저 방식이 불가능할 때 사용하세요.</string>
+    <string name="ms_webview_login_desc">NL Launcher를 나가지 않고 로그인합니다. 브라우저 방식이 불가능할 때 사용하세요.</string>
     <string name="ms_device_code_title">기기 코드로 로그인</string>
     <string name="ms_device_code_instructions">Microsoft 기기 로그인 페이지를 열고 이 코드를 입력한 뒤 접근을 승인하세요. LeviLauncher가 자동으로 완료합니다.</string>
     <string name="ms_device_code_label">Microsoft 기기 코드</string>
@@ -568,7 +568,7 @@
     <string name="ms_active_badge">활성</string>
     <string name="ms_account_subtitle_format">사용자 ID: %1$s • 업데이트: %2$s</string>
     <string name="xbox_avatar">Xbox 아바타</string>
-    <string name="launcher_managed_mc_login">LeviLauncher로 Minecraft에 로그인</string>
+    <string name="launcher_managed_mc_login">NL Launcher로 Minecraft에 로그인</string>
     <string name="dialog_title_login_required">로그인 필요</string>
     <string name="dialog_message_login_required">런처 로그인 관리가 활성화되어 있지만 로그인된 계정이 없습니다. 계정에서 로그인하세요.</string>
     <string name="go_to_accounts">계정</string>
@@ -727,7 +727,7 @@
     <string name="mod_menu_keybind_desc">눌러서 키보드 단축키 변경</string>
     <string name="mod_menu_keybind_reset">M으로 초기화</string>
     <string name="mod_menu_keybind_unbound">지정되지 않음</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">설정은 곧 추가됩니다.</string>
     <string name="mod_menu_notifications">알림</string>
@@ -748,19 +748,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">오버레이 버튼 크기 (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">오버레이 불투명도 (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">모든 화면에 표시</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">커서 감도 (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">줌 수준 (%)</string>
+    <string name="mod_config_overlay_opacity_percent">오버레이 불투명도 (%)</string>
+    <string name="mod_config_overlay_show_everywhere">모든 화면에 표시</string>
+    <string name="mod_config_cursor_sensitivity_percent">커서 감도 (%)</string>
+    <string name="mod_config_zoom_level_percent">줌 수준 (%)</string>
     <string name="mod_config_auto_sprint_keybind">자동 달리기 단축키</string>
     <string name="mod_config_zoom_keybind">줌 단축키</string>
     <string name="mod_config_zoom_transition">전환 시간 (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">감도 배율 (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">수평 속도 (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">수직 속도 (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">감도 배율 (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">수평 속도 (%)</string>
+    <string name="mod_config_gyro_vertical_speed">수직 속도 (%)</string>
     <string name="mod_config_gyro_small_movement_filter">미세 움직임 필터 (0 = 끔)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">수평 감도 (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">수직 감도 (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">수평 감도 (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">수직 감도 (%)</string>
     <string name="mod_config_gyro_invert_x">수평 축 반전</string>
     <string name="mod_config_gyro_invert_y">수직 축 반전</string>
     <string name="mod_config_gyro_deadzone">데드존</string>
@@ -770,7 +770,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">드래그하여 패널 이동</string>
     <string name="hud_editor_drag_description">HUD 편집기. 이 영역을 드래그하여 패널을 이동하세요.</string>
 
@@ -875,7 +875,7 @@
     <string name="about_authors_title">👥 제작자 및 유지 관리자</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">제작자</string>
-    <string name="about_author_role">LeviLauncher 제작자</string>
+    <string name="about_author_role">NL Launcher 제작자</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">소스 코드 및 오픈 소스</string>

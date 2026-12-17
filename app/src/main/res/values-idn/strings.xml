@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">Luncurkan</string>
     <string name="beta_badge">Beta</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">Buka sesi browser privat dengan kode perangkat yang sudah terisi.</string>
     <string name="ms_webview_login">Buka masuk tertanam</string>
     <string name="ms_webview_option_title">WebView Tertanam</string>
-    <string name="ms_webview_login_desc">Masuk tanpa meninggalkan LeviLauncher. Gunakan saat alur browser tidak tersedia.</string>
+    <string name="ms_webview_login_desc">Masuk tanpa meninggalkan NL Launcher. Gunakan saat alur browser tidak tersedia.</string>
     <string name="ms_device_code_title">Masuk dengan Kode Perangkat</string>
     <string name="ms_device_code_instructions">Buka halaman masuk perangkat Microsoft, masukkan kode ini, lalu setujui akses. LeviLauncher akan menyelesaikannya secara otomatis.</string>
     <string name="ms_device_code_label">Kode perangkat Microsoft</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">Aktif</string>
     <string name="ms_account_subtitle_format">ID Pengguna: %1$s • Diperbarui: %2$s</string>
     <string name="xbox_avatar">Avatar Xbox</string>
-    <string name="launcher_managed_mc_login">Masuk ke Minecraft menggunakan LeviLauncher</string>
+    <string name="launcher_managed_mc_login">Masuk ke Minecraft menggunakan NL Launcher</string>
     <string name="dialog_title_login_required">Login diperlukan</string>
     <string name="dialog_message_login_required">Login yang dikelola oleh launcher diaktifkan, tetapi belum ada akun yang masuk. Buka Akun untuk masuk.</string>
     <string name="go_to_accounts">Akun</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">Tekan untuk mengubah pintasan keyboard</string>
     <string name="mod_menu_keybind_reset">Atur ulang ke M</string>
     <string name="mod_menu_keybind_unbound">Tidak diatur</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Pengaturan segera hadir</string>
     <string name="mod_menu_notifications">Notifikasi</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">Ukuran Tombol Overlay (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">Opasitas Overlay (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">Tampilkan di Mana Saja</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">Sensitivitas Kursor (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">Level Zoom (%)</string>
+    <string name="mod_config_overlay_opacity_percent">Opasitas Overlay (%)</string>
+    <string name="mod_config_overlay_show_everywhere">Tampilkan di Mana Saja</string>
+    <string name="mod_config_cursor_sensitivity_percent">Sensitivitas Kursor (%)</string>
+    <string name="mod_config_zoom_level_percent">Level Zoom (%)</string>
     <string name="mod_config_auto_sprint_keybind">Keybind Sprint Otomatis</string>
     <string name="mod_config_zoom_keybind">Keybind Zoom</string>
     <string name="mod_config_zoom_transition">Durasi Transisi (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">Pengali Sensitivitas (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">Kecepatan Horizontal (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">Kecepatan Vertikal (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">Pengali Sensitivitas (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">Kecepatan Horizontal (%)</string>
+    <string name="mod_config_gyro_vertical_speed">Kecepatan Vertikal (%)</string>
     <string name="mod_config_gyro_small_movement_filter">Filter Gerakan Kecil (0 = Nonaktif)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">Sensitivitas Horizontal (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">Sensitivitas Vertikal (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">Sensitivitas Horizontal (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">Sensitivitas Vertikal (%)</string>
     <string name="mod_config_gyro_invert_x">Balik Sumbu Horizontal</string>
     <string name="mod_config_gyro_invert_y">Balik Sumbu Vertikal</string>
     <string name="mod_config_gyro_deadzone">Zona Mati</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Seret untuk memindahkan panel</string>
     <string name="hud_editor_drag_description">Editor HUD. Seret area ini untuk memindahkan panel.</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 Penulis &amp; Pemelihara</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Penulis</string>
-    <string name="about_author_role">Penulis LeviLauncher</string>
+    <string name="about_author_role">Penulis NL Launcher</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Kode Sumber &amp; Open Source</string>

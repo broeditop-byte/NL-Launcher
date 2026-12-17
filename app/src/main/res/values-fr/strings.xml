@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">Lancer</string>
     <string name="beta_badge">Bêta</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">Ouvrez une session privée du navigateur avec le code d\'appareil déjà rempli.</string>
     <string name="ms_webview_login">Ouvrir la connexion intégrée</string>
     <string name="ms_webview_option_title">WebView intégrée</string>
-    <string name="ms_webview_login_desc">Connectez-vous sans quitter LeviLauncher. Utilisez cette option lorsque le flux du navigateur n\'est pas disponible.</string>
+    <string name="ms_webview_login_desc">Connectez-vous sans quitter NL Launcher. Utilisez cette option lorsque le flux du navigateur n\'est pas disponible.</string>
     <string name="ms_device_code_title">Se connecter avec un code d\'appareil</string>
     <string name="ms_device_code_instructions">Ouvrez la page de connexion d\'appareil Microsoft, saisissez ce code, puis approuvez l\'accès. LeviLauncher terminera automatiquement.</string>
     <string name="ms_device_code_label">Code d\'appareil Microsoft</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">Actif</string>
     <string name="ms_account_subtitle_format">ID utilisateur : %1$s • Mis à jour : %2$s</string>
     <string name="xbox_avatar">Avatar Xbox</string>
-    <string name="launcher_managed_mc_login">Connectez-vous à Minecraft avec LeviLauncher</string>
+    <string name="launcher_managed_mc_login">Connectez-vous à Minecraft avec NL Launcher</string>
     <string name="dialog_title_login_required">Connexion requise</string>
     <string name="dialog_message_login_required">La connexion gérée est activée, mais aucun compte n\'est connecté. Allez dans Comptes.</string>
     <string name="go_to_accounts">Comptes</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">Appuyez pour modifier le raccourci clavier</string>
     <string name="mod_menu_keybind_reset">Réinitialiser sur M</string>
     <string name="mod_menu_keybind_unbound">Non attribué</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Paramètres à venir</string>
     <string name="mod_menu_notifications">Notifications</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">Taille du bouton de superposition (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">Opacité de la superposition (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">Afficher partout</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">Sensibilité du curseur (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">Niveau de zoom (%)</string>
+    <string name="mod_config_overlay_opacity_percent">Opacité de la superposition (%)</string>
+    <string name="mod_config_overlay_show_everywhere">Afficher partout</string>
+    <string name="mod_config_cursor_sensitivity_percent">Sensibilité du curseur (%)</string>
+    <string name="mod_config_zoom_level_percent">Niveau de zoom (%)</string>
     <string name="mod_config_auto_sprint_keybind">Touche de sprint automatique</string>
     <string name="mod_config_zoom_keybind">Touche de zoom</string>
     <string name="mod_config_zoom_transition">Durée de transition (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">Multiplicateur de sensibilité (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">Vitesse horizontale (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">Vitesse verticale (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">Multiplicateur de sensibilité (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">Vitesse horizontale (%)</string>
+    <string name="mod_config_gyro_vertical_speed">Vitesse verticale (%)</string>
     <string name="mod_config_gyro_small_movement_filter">Filtre des petits mouvements (0 = Désactivé)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">Sensibilité horizontale (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">Sensibilité verticale (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">Sensibilité horizontale (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">Sensibilité verticale (%)</string>
     <string name="mod_config_gyro_invert_x">Inverser l\'axe horizontal</string>
     <string name="mod_config_gyro_invert_y">Inverser l\'axe vertical</string>
     <string name="mod_config_gyro_deadzone">Zone morte</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Faites glisser pour déplacer le panneau</string>
     <string name="hud_editor_drag_description">Éditeur du HUD. Faites glisser cette zone pour déplacer le panneau.</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 Auteurs et Mainteneurs</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Auteur</string>
-    <string name="about_author_role">Auteurs de LeviLauncher</string>
+    <string name="about_author_role">Auteurs de NL Launcher</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Code Source et Open Source</string>

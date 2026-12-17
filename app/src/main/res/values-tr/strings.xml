@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">Başlat</string>
     <string name="beta_badge">Beta</string>
@@ -542,7 +542,7 @@
     <string name="ms_device_code_login_desc">Cihaz kodu önceden doldurulmuş özel bir tarayıcı oturumu açın.</string>
     <string name="ms_webview_login">Gömülü oturum açmayı aç</string>
     <string name="ms_webview_option_title">Gömülü WebView</string>
-    <string name="ms_webview_login_desc">LeviLauncher’dan çıkmadan oturum açın. Tarayıcı akışı kullanılamadığında bunu kullanın.</string>
+    <string name="ms_webview_login_desc">NL Launcher’dan çıkmadan oturum açın. Tarayıcı akışı kullanılamadığında bunu kullanın.</string>
     <string name="ms_device_code_title">Cihaz Koduyla Oturum Aç</string>
     <string name="ms_device_code_instructions">Microsoft’un cihaz oturum açma sayfasını açın, bu kodu girin ve erişimi onaylayın. LeviLauncher otomatik olarak tamamlayacaktır.</string>
     <string name="ms_device_code_label">Microsoft cihaz kodu</string>
@@ -571,7 +571,7 @@
     <string name="ms_active_badge">Etkin</string>
     <string name="ms_account_subtitle_format">Kullanıcı Kimliği: %1$s • Güncelleme: %2$s</string>
     <string name="xbox_avatar">Xbox avatarı</string>
-    <string name="launcher_managed_mc_login">LeviLauncher ile Minecraft\'ta oturum aç</string>
+    <string name="launcher_managed_mc_login">NL Launcher ile Minecraft\'ta oturum aç</string>
     <string name="dialog_title_login_required">Oturum açma gerekli</string>
     <string name="dialog_message_login_required">Başlatıcı yönetimli giriş etkin, ancak oturum açılmamış. Oturum açmak için Hesaplar\'a gidin.</string>
     <string name="go_to_accounts">Hesaplar</string>
@@ -730,7 +730,7 @@
     <string name="mod_menu_keybind_desc">Klavye kısayolunu değiştirmek için basın</string>
     <string name="mod_menu_keybind_reset">M olarak sıfırla</string>
     <string name="mod_menu_keybind_unbound">Atanmamış</string>
-    <string name="mod_menu_default_percent" formatted="false">100%</string>
+    <string name="mod_menu_default_percent">100%</string>
     <string name="mod_menu_percent_value">%1$d%%</string>
     <string name="mod_menu_settings_coming">Ayarlar yakında geliyor</string>
     <string name="mod_menu_notifications">Bildirimler</string>
@@ -751,19 +751,19 @@
     <string name="mod_overlay_fps_value">FPS: %1$d</string>
     <string name="mod_overlay_cps_value">CPS: %1$d</string>
     <string name="mod_config_overlay_button_size_dp">Yer paylaşımı düğmesi boyutu (dp)</string>
-    <string name="mod_config_overlay_opacity_percent" formatted="false">Yer paylaşımı opaklığı (%)</string>
-    <string name="mod_config_overlay_show_everywhere" formatted="false">Her Yerde Göster</string>
-    <string name="mod_config_cursor_sensitivity_percent" formatted="false">İmleç hassasiyeti (%)</string>
-    <string name="mod_config_zoom_level_percent" formatted="false">Yakınlaştırma seviyesi (%)</string>
+    <string name="mod_config_overlay_opacity_percent">Yer paylaşımı opaklığı (%)</string>
+    <string name="mod_config_overlay_show_everywhere">Her Yerde Göster</string>
+    <string name="mod_config_cursor_sensitivity_percent">İmleç hassasiyeti (%)</string>
+    <string name="mod_config_zoom_level_percent">Yakınlaştırma seviyesi (%)</string>
     <string name="mod_config_auto_sprint_keybind">Otomatik koşu tuş ataması</string>
     <string name="mod_config_zoom_keybind">Yakınlaştırma tuş ataması</string>
     <string name="mod_config_zoom_transition">Geçiş Süresi (ms)</string>
-    <string name="mod_config_gyro_sensitivity_multiplier" formatted="false">Hassasiyet Çarpanı (100% = 1x)</string>
-    <string name="mod_config_gyro_horizontal_speed" formatted="false">Yatay Hız (%)</string>
-    <string name="mod_config_gyro_vertical_speed" formatted="false">Dikey Hız (%)</string>
+    <string name="mod_config_gyro_sensitivity_multiplier">Hassasiyet Çarpanı (100% = 1x)</string>
+    <string name="mod_config_gyro_horizontal_speed">Yatay Hız (%)</string>
+    <string name="mod_config_gyro_vertical_speed">Dikey Hız (%)</string>
     <string name="mod_config_gyro_small_movement_filter">Küçük Hareket Filtresi (0 = Kapalı)</string>
-    <string name="mod_config_gyro_sensitivity_x" formatted="false">Yatay Hassasiyet (%)</string>
-    <string name="mod_config_gyro_sensitivity_y" formatted="false">Dikey Hassasiyet (%)</string>
+    <string name="mod_config_gyro_sensitivity_x">Yatay Hassasiyet (%)</string>
+    <string name="mod_config_gyro_sensitivity_y">Dikey Hassasiyet (%)</string>
     <string name="mod_config_gyro_invert_x">Yatay Ekseni Ters Çevir</string>
     <string name="mod_config_gyro_invert_y">Dikey Ekseni Ters Çevir</string>
     <string name="mod_config_gyro_deadzone">Ölü Bölge</string>
@@ -773,7 +773,7 @@
     <string name="mod_config_color_red_short">R</string>
     <string name="mod_config_color_green_short">G</string>
     <string name="mod_config_color_blue_short">B</string>
-    <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
+    <string name="mod_config_color_hex_hint">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Paneli taşımak için sürükleyin</string>
     <string name="hud_editor_drag_description">HUD Düzenleyici. Paneli taşımak için bu alanı sürükleyin.</string>
 
@@ -878,7 +878,7 @@
     <string name="about_authors_title">👥 Yazarlar ve Bakımcılar</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">Yazar</string>
-    <string name="about_author_role">LeviLauncher Yazarları</string>
+    <string name="about_author_role">NL Launcher Yazarları</string>
     <string name="about_afdian">Afdian</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">Kaynak Kodu ve Açık Kaynak</string>

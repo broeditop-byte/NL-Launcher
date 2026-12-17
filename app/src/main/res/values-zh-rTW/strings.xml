@@ -88,7 +88,7 @@
     <string name="mw_count_enabled">已啟用 %1$d 個</string>
     <string name="mw_module_config_hint">點擊模組進行設定</string>
     <string name="mw_menu_size_hint">拖曳標題以移動 · 拖曳角落以調整大小</string>
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">NL Launcher</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">啟動</string>
     <string name="beta_badge">Beta 版</string>
@@ -527,7 +527,7 @@
     <string name="ms_device_code_login_desc">開啟一個已自動填入裝置代碼的私密瀏覽器工作階段。</string>
     <string name="ms_webview_login">開啟內嵌登入</string>
     <string name="ms_webview_option_title">內嵌 WebView</string>
-    <string name="ms_webview_login_desc">無需離開 LeviLauncher 即可登入。當瀏覽器流程無法使用時使用此方式。</string>
+    <string name="ms_webview_login_desc">無需離開 NL Launcher 即可登入。當瀏覽器流程無法使用時使用此方式。</string>
     <string name="ms_device_code_title">使用裝置代碼登入</string>
     <string name="ms_device_code_instructions">開啟 Microsoft 裝置登入頁面，輸入此代碼，然後核准存取。LeviLauncher 會自動完成後續操作。</string>
     <string name="ms_device_code_label">Microsoft 裝置代碼</string>
@@ -555,7 +555,7 @@
     <string name="ms_active_badge">目前</string>
     <string name="ms_account_subtitle_format">使用者 ID：%1$s • 更新：%2$s</string>
     <string name="xbox_avatar">Xbox 大頭貼</string>
-    <string name="launcher_managed_mc_login">使用 LeviLauncher 登入 Minecraft</string>
+    <string name="launcher_managed_mc_login">使用 NL Launcher 登入 Minecraft</string>
     <string name="dialog_title_login_required">需要登入</string>
     <string name="dialog_message_login_required">已開啟使用啟動器登入，但目前未登入。請前往帳號管理登入後再啟動。</string>
     <string name="go_to_accounts">帳號管理</string>
@@ -825,7 +825,7 @@
     <string name="about_authors_title">👥 作者與維護者</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">作者</string>
-    <string name="about_author_role">LeviLauncher 作者</string>
+    <string name="about_author_role">NL Launcher 作者</string>
     <string name="about_afdian">愛發電</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">原始碼與開源</string>
@@ -1060,7 +1060,7 @@
     </string-array>
     <string name="accounts_page_title">Microsoft 帳號</string>
     <string name="accounts_count">已儲存 %1$d 個</string>
-    <string name="accounts_auto_sign_in">透過 LeviLauncher 登入 Minecraft</string>
+    <string name="accounts_auto_sign_in">透過 NL Launcher 登入 Minecraft</string>
     <string name="accounts_auto_sign_in_on">在 Minecraft 中使用目前帳號，仍可離線遊玩。</string>
     <string name="accounts_auto_sign_in_off">帳號仍會儲存。開啟後可在 Minecraft 中使用目前帳號。</string>
     <string name="accounts_empty_title">新增第一個帳號</string>
@@ -1072,7 +1072,7 @@
     <string name="accounts_refresh_sign_in">重新整理登入狀態</string>
     <string name="accounts_sign_in_again">重新登入</string>
     <string name="accounts_remove">移除帳號</string>
-    <string name="accounts_remove_message">要從 LeviLauncher 移除 %1$s 嗎？這不會刪除你的 Microsoft 帳號。</string>
+    <string name="accounts_remove_message">要從 NL Launcher 移除 %1$s 嗎？這不會刪除你的 Microsoft 帳號。</string>
     <string name="accounts_switching">正在切換帳號…</string>
     <string name="accounts_removing">正在移除帳號…</string>
     <string name="accounts_details_message">Xbox ID：%1$s\n上次更新：%2$s</string>
@@ -1081,7 +1081,7 @@
     <string name="accounts_launch_signed_out_offline">離線狀態：啟動 Minecraft，略過線上登入。已儲存的帳號不會變更。</string>
     <string name="accounts_sign_in_subtitle">選擇新增 Microsoft / Xbox 個人檔案的方式。</string>
     <string name="accounts_embedded_title">在此登入</string>
-    <string name="accounts_embedded_description">在 LeviLauncher 內使用 Microsoft 的登入頁面。</string>
+    <string name="accounts_embedded_description">在 NL Launcher 內使用 Microsoft 的登入頁面。</string>
     <string name="accounts_device_title">使用代碼登入</string>
     <string name="accounts_device_description">使用瀏覽器，或在另一台裝置上輸入代碼。</string>
     <string name="accounts_device_steps">開啟 Microsoft 頁面並確認代碼。也可以在另一台裝置上開啟該網址。</string>
@@ -1785,7 +1785,7 @@
     <string name="misc_accounts_list">帳號清單</string>
     <string name="misc_accounts_current">目前帳號</string>
     <string name="misc_accounts_disabled_title">帳號管理已關閉</string>
-    <string name="misc_accounts_disabled_desc">在設定中開啟「使用 LeviLauncher 登入 Minecraft」後可管理 Microsoft 帳號。</string>
+    <string name="misc_accounts_disabled_desc">在設定中開啟「使用 NL Launcher 登入 Minecraft」後可管理 Microsoft 帳號。</string>
     <string name="misc_accounts_go_settings">前往設定</string>
     <string name="mods_get_mods">取得模組</string>
     <string name="mods_subtitle">%1$s · 共 %2$d 個，已啟用 %3$d 個</string>
