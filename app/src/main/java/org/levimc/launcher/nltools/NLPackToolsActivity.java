@@ -135,9 +135,7 @@ public class NLPackToolsActivity extends BaseActivity {
             inspectUri(pack1Uri);
         } else if (req == REQ_PICK_PACK_2) {
             pack2Uri = data.getData();
-            reportView.append("
-
-✓ Pack #2 selected and ready to merge!");
+            reportView.append("\n\n✓ Pack #2 selected and ready to merge!");
         }
     }
 
@@ -164,22 +162,16 @@ public class NLPackToolsActivity extends BaseActivity {
                     try {
                         JSONObject mf = new JSONObject(new String(bytes, StandardCharsets.UTF_8));
                         JSONObject h = mf.optJSONObject("header");
-                        sb.append("=== MANIFEST REPORT ===
-");
+                        sb.append("=== MANIFEST REPORT ===\n");
                         if (h != null) {
-                            sb.append("Name: ").append(h.optString("name")).append("
-");
-                            sb.append("UUID: ").append(h.optString("uuid")).append("
-");
-                            sb.append("Version: ").append(h.optJSONArray("version")).append("
-");
+                            sb.append("Name: ").append(h.optString("name")).append("\n");
+                            sb.append("UUID: ").append(h.optString("uuid")).append("\n");
+                            sb.append("Version: ").append(h.optJSONArray("version")).append("\n");
                         }
                         JSONArray mods = mf.optJSONArray("modules");
-                        if (mods != null) sb.append("Modules: ").append(mods.length()).append("
-");
+                        if (mods != null) sb.append("Modules: ").append(mods.length()).append("\n");
                     } catch (Exception ex) {
-                        sb.append("✗ Broken manifest.json: ").append(ex.getMessage()).append("
-");
+                        sb.append("✗ Broken manifest.json: ").append(ex.getMessage()).append("\n");
                         invalidJson++;
                     }
                 } else if (name.endsWith(".json")) {
@@ -188,26 +180,17 @@ public class NLPackToolsActivity extends BaseActivity {
                         new JSONObject(new String(bytes, StandardCharsets.UTF_8));
                     } catch (Exception ex) {
                         invalidJson++;
-                        fileList.append("✗ Invalid JSON: ").append(name).append("
-");
+                        fileList.append("✗ Invalid JSON: ").append(name).append("\n");
                     }
                 }
                 if (totalFiles <= 80) {
-                    fileList.append(" • ").append(name).append(" (").append(bytes.length).append(" B)
-");
+                    fileList.append(" • ").append(name).append(" (").append(bytes.length).append(" B)\n");
                 }
             }
-            sb.append("
-=== PACK DOCTOR DIAGNOSTICS ===
-");
-            sb.append("Manifest Present: ").append(hasManifest ? "YES ✓" : "MISSING ✗").append("
-");
-            sb.append("Total Files: ").append(totalFiles).append(" (PNG: ").append(pngCount).append(", JSON: ").append(jsonCount).append(")
-");
-            sb.append("Broken JSON Files: ").append(invalidJson).append("
-
-=== ARCHIVE CONTENTS ===
-").append(fileList);
+            sb.append("\n=== PACK DOCTOR DIAGNOSTICS ===\n");
+            sb.append("Manifest Present: ").append(hasManifest ? "YES ✓" : "MISSING ✗").append("\n");
+            sb.append("Total Files: ").append(totalFiles).append(" (PNG: ").append(pngCount).append(", JSON: ").append(jsonCount).append(")\n");
+            sb.append("Broken JSON Files: ").append(invalidJson).append("\n\n=== ARCHIVE CONTENTS ===\n").append(fileList);
             reportView.setText(sb.toString());
         } catch (Exception e) {
             reportView.setText("Failed to read archive: " + e.getMessage());
@@ -233,8 +216,7 @@ public class NLPackToolsActivity extends BaseActivity {
                     count++;
                 }
             }
-            reportView.setText("✓ Extracted " + count + " PNG files to:
-" + outDir.getAbsolutePath());
+            reportView.setText("✓ Extracted " + count + " PNG files to:\n" + outDir.getAbsolutePath());
         } catch (Exception e) {
             Toast.makeText(this, "Extract failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
@@ -253,8 +235,7 @@ public class NLPackToolsActivity extends BaseActivity {
                     "NL Merged Pack", "Merged with NL Tools Studio", new int[]{1, 20, 0})
                     .getBytes(StandardCharsets.UTF_8));
             File out = NLPackBuilder.exportMapAsMcpack(this, "Merged", "NL_Merged_Pack", merged, toolTitle);
-            reportView.setText("✓ Merged " + merged.size() + " files into:
-" + out.getAbsolutePath());
+            reportView.setText("✓ Merged " + merged.size() + " files into:\n" + out.getAbsolutePath());
             NLToolsStorage.shareFile(this, out, "application/octet-stream");
         } catch (Exception e) {
             Toast.makeText(this, "Merge failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -275,8 +256,7 @@ public class NLPackToolsActivity extends BaseActivity {
                         .getBytes(StandardCharsets.UTF_8));
             }
             File out = NLPackBuilder.exportMapAsMcpack(this, "Repaired", "NL_Repaired_Pack", files, toolTitle);
-            reportView.setText("✓ Repaired & exported:
-" + out.getAbsolutePath());
+            reportView.setText("✓ Repaired & exported:\n" + out.getAbsolutePath());
             NLToolsStorage.shareFile(this, out, "application/octet-stream");
         } catch (Exception e) {
             Toast.makeText(this, "Repair failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();

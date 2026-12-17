@@ -437,17 +437,14 @@ public class NLPixelStudioActivity extends BaseActivity {
             previewImage.setImageBitmap(renderAssembledSkin(bmp));
             boolean valid = (bmp.getWidth() == 64 && (bmp.getHeight() == 64 || bmp.getHeight() == 32))
                     || (bmp.getWidth() == 128 && bmp.getHeight() == 128);
-            infoText.setText(bmp.getWidth() + "x" + bmp.getHeight() + " px
-Model: "
+            infoText.setText(bmp.getWidth() + "x" + bmp.getHeight() + " px\nModel: "
                     + (slimModel ? "Slim (Alex)" : "Classic (Steve)")
-                    + "
-Format: " + (valid ? "Valid Bedrock PNG" : "Non-standard size"));
+                    + "\nFormat: " + (valid ? "Valid Bedrock PNG" : "Non-standard size"));
         } else {
             Bitmap crisp = Bitmap.createScaledBitmap(bmp, 160,
                     Math.max(24, Math.round(160f * bmp.getHeight() / Math.max(1, bmp.getWidth()))), false);
             previewImage.setImageBitmap(crisp);
-            infoText.setText(bmp.getWidth() + " x " + bmp.getHeight() + " px
-Ready for Bedrock Export");
+            infoText.setText(bmp.getWidth() + " x " + bmp.getHeight() + " px\nReady for Bedrock Export");
         }
     }
 

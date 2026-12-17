@@ -378,11 +378,7 @@ public class NLAddonStudioActivity extends BaseActivity {
             if (mode.equals("manifest") || mode.equals("script")) {
                 files.put("manifest.json", txt.getBytes(StandardCharsets.UTF_8));
                 if (mode.equals("script")) {
-                    String js = "import { world } from '@minecraft/server';
-world.afterEvents.playerSpawn.subscribe(e => {
-  e.player.sendMessage('§b[NL Launcher] Add-on active!');
-});
-";
+                    String js = "import { world } from '@minecraft/server';\nworld.afterEvents.playerSpawn.subscribe(e => {\n  e.player.sendMessage('§b[NL Launcher] Add-on active!');\n});\n";
                     files.put("scripts/main.js", js.getBytes(StandardCharsets.UTF_8));
                 }
             } else {
@@ -420,8 +416,7 @@ world.afterEvents.playerSpawn.subscribe(e => {
                  BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
                 StringBuilder sb = new StringBuilder();
                 String line;
-                while ((line = br.readLine()) != null) sb.append(line).append("
-");
+                while ((line = br.readLine()) != null) sb.append(line).append("\n");
                 jsonEditor.setText(sb.toString());
             } catch (Exception e) {
                 Toast.makeText(this, "Failed to read file: " + e.getMessage(), Toast.LENGTH_SHORT).show();

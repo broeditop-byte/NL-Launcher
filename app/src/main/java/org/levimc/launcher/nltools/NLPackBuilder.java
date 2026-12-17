@@ -129,10 +129,8 @@ public final class NLPackBuilder {
             zos.closeEntry();
 
             zos.putNextEntry(new ZipEntry("texts/en_US.lang"));
-            String lang = "skinpack." + safePack + "=" + packName + "
-"
-                    + "skin." + safePack + "." + skinName + "=" + skinName + "
-";
+            String lang = "skinpack." + safePack + "=" + packName + "\n"
+                    + "skin." + safePack + "." + skinName + "=" + skinName + "\n";
             zos.write(lang.getBytes(StandardCharsets.UTF_8));
             zos.closeEntry();
         }

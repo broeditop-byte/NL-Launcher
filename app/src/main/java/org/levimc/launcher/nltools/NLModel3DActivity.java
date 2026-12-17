@@ -209,21 +209,13 @@ public class NLModel3DActivity extends BaseActivity {
                 }
             }
             view3d.setCubes(renderList);
-            statsText.setText("Model ID:
-" + id
-                    + "
-
-Format: " + geo.optString("format_version", "1.12.0")
-                    + "
-Bones: " + boneCount
-                    + "
-Cubes: " + renderList.size()
-                    + "
-
-Drag anywhere on the 3D canvas to rotate.");
+            statsText.setText("Model ID:\n" + id
+                    + "\n\nFormat: " + geo.optString("format_version", "1.12.0")
+                    + "\nBones: " + boneCount
+                    + "\nCubes: " + renderList.size()
+                    + "\n\nDrag anywhere on the 3D canvas to rotate.");
         } catch (Exception e) {
-            statsText.setText("Invalid geometry JSON:
-" + e.getMessage());
+            statsText.setText("Invalid geometry JSON:\n" + e.getMessage());
         }
     }
 
@@ -251,8 +243,7 @@ Drag anywhere on the 3D canvas to rotate.");
                  BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
                 StringBuilder sb = new StringBuilder();
                 String line;
-                while ((line = br.readLine()) != null) sb.append(line).append("
-");
+                while ((line = br.readLine()) != null) sb.append(line).append("\n");
                 applyGeometry(new JSONObject(sb.toString()));
             } catch (Exception e) {
                 Toast.makeText(this, "Invalid .geo.json: " + e.getMessage(), Toast.LENGTH_SHORT).show();

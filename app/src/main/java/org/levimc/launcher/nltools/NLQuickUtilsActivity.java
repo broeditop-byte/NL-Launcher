@@ -104,20 +104,10 @@ public class NLQuickUtilsActivity extends BaseActivity {
     private void buildUuidTool(LinearLayout body) {
         TextView out = makeCodeBox();
         Runnable gen = () -> out.setText(
-                "Header UUID:
-" + UUID.randomUUID() +
-                "
-
-Module UUID:
-" + UUID.randomUUID() +
-                "
-
-Extra UUID #3:
-" + UUID.randomUUID() +
-                "
-
-Extra UUID #4:
-" + UUID.randomUUID()
+                "Header UUID:\n" + UUID.randomUUID() +
+                "\n\nModule UUID:\n" + UUID.randomUUID() +
+                "\n\nExtra UUID #3:\n" + UUID.randomUUID() +
+                "\n\nExtra UUID #4:\n" + UUID.randomUUID()
         );
         gen.run();
         body.addView(out);
@@ -187,18 +177,10 @@ Extra UUID #4:
                 int y = Integer.parseInt(ey.getText().toString().trim());
                 int z = Integer.parseInt(ez.getText().toString().trim());
                 out.setText(
-                        "Overworld -> Nether Portal:
-  X: " + (x / 8) + "   Y: " + y + "   Z: " + (z / 8) +
-                        "
-
-Nether -> Overworld Portal:
-  X: " + (x * 8) + "   Y: " + y + "   Z: " + (z * 8) +
-                        "
-
-Chunk Coordinates:
-  Chunk X: " + Math.floorDiv(x, 16) + "   Chunk Z: " + Math.floorDiv(z, 16) +
-                        "
-  Region: r." + Math.floorDiv(x, 512) + "." + Math.floorDiv(z, 512)
+                        "Overworld -> Nether Portal:\n  X: " + (x / 8) + "   Y: " + y + "   Z: " + (z / 8) +
+                        "\n\nNether -> Overworld Portal:\n  X: " + (x * 8) + "   Y: " + y + "   Z: " + (z * 8) +
+                        "\n\nChunk Coordinates:\n  Chunk X: " + Math.floorDiv(x, 16) + "   Chunk Z: " + Math.floorDiv(z, 16) +
+                        "\n  Region: r." + Math.floorDiv(x, 512) + "." + Math.floorDiv(z, 512)
                 );
             } catch (Exception e) {
                 out.setText("Enter valid integer X, Y, Z coordinates.");
@@ -220,13 +202,9 @@ Chunk Coordinates:
                 {"Amethyst -> Neon Purple", "minecraft:white_concrete → minecraft:magenta_concrete → minecraft:amethyst_block → minecraft:purpur_block → minecraft:purple_concrete → minecraft:crying_obsidian → minecraft:obsidian"}
         };
         TextView out = makeCodeBox();
-        out.setText(presets[0][0] + ":
-
-" + presets[0][1]);
+        out.setText(presets[0][0] + ":\n\n" + presets[0][1]);
         for (String[] p : presets) {
-            body.addView(makeBtn(p[0], 0xFF1E293B, Color.WHITE, v -> out.setText(p[0] + ":
-
-" + p[1])));
+            body.addView(makeBtn(p[0], 0xFF1E293B, Color.WHITE, v -> out.setText(p[0] + ":\n\n" + p[1])));
         }
         body.addView(out);
         body.addView(makeBtn("Copy Block Palette", CYAN, 0xFF04131C, v -> copy(out.getText().toString())));
